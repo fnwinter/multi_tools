@@ -1,0 +1,31 @@
+.class public final synthetic Lcom/google/android/material/carousel/CarouselLayoutManager$$ExternalSyntheticLambda1;
+.super Ljava/lang/Object;
+.implements Landroid/view/View$OnLayoutChangeListener;
+.source "D8$$SyntheticClass"
+
+.field public final synthetic f$0:Lcom/google/android/material/carousel/CarouselLayoutManager;
+
+.method public synthetic constructor <init>(Lcom/google/android/material/carousel/CarouselLayoutManager;)V
+  .registers 2
+  .line 0
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    iput-object p1, p0, Lcom/google/android/material/carousel/CarouselLayoutManager$$ExternalSyntheticLambda1;->f$0:Lcom/google/android/material/carousel/CarouselLayoutManager;
+    return-void
+.end method
+
+.method public final onLayoutChange(Landroid/view/View;IIIIIIII)V
+  .registers 20
+  .line 0
+    iget-object v0, p0, Lcom/google/android/material/carousel/CarouselLayoutManager$$ExternalSyntheticLambda1;->f$0:Lcom/google/android/material/carousel/CarouselLayoutManager;
+    move-object v1, p1
+    move v2, p2
+    move v3, p3
+    move v4, p4
+    move v5, p5
+    move/from16 v6, p6
+    move/from16 v7, p7
+    move/from16 v8, p8
+    move/from16 v9, p9
+    invoke-virtual/range { v0 .. v9 }, Lcom/google/android/material/carousel/CarouselLayoutManager;->lambda$new$0$com\u002dgoogle\u002dandroid\u002dmaterial\u002dcarousel\u002dCarouselLayoutManager(Landroid/view/View;IIIIIIII)V
+    return-void
+.end method

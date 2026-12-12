@@ -1,0 +1,741 @@
+.class public Lcom/luck/picture/lib/widget/SlideSelectTouchListener;
+.super Ljava/lang/Object;
+.implements Landroidx/recyclerview/widget/RecyclerView$OnItemTouchListener;
+.source "SlideSelectTouchListener.java"
+
+.annotation system Ldalvik/annotation/MemberClasses;
+  value = {
+    Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;,
+    Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnAdvancedSlideSelectListener;
+  }
+.end annotation
+
+.field private isActive:Z
+
+.field private mAutoScrollDistance:I
+
+.field private mBottomBoundFrom:I
+
+.field private mBottomBoundTo:I
+
+.field private mEnd:I
+
+.field private mHeaderViewCount:I
+
+.field private mInBottomSpot:Z
+
+.field private mInTopSpot:Z
+
+.field private mLastEnd:I
+
+.field private mLastStart:I
+
+.field private mLastX:F
+
+.field private mLastY:F
+
+.field private mMaxScrollDistance:I
+
+.field private mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+
+.field private mScrollAboveTopRegion:Z
+
+.field private mScrollBelowTopRegion:Z
+
+.field private mScrollDistance:I
+
+.field private final mScrollRunnable:Ljava/lang/Runnable;
+
+.field private mScroller:Landroid/widget/OverScroller;
+
+.field private mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+
+.field private mStart:I
+
+.field private mTopBoundFrom:I
+
+.field private mTopBoundTo:I
+
+.field private mTouchRegionBottomOffset:I
+
+.field private mTouchRegionTopOffset:I
+
+.method public constructor <init>()V
+  .registers 3
+  .line 52
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+  .line 30
+    new-instance v0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$1;
+    invoke-direct { v0, p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$1;-><init>(Lcom/luck/picture/lib/widget/SlideSelectTouchListener;)V
+    iput-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollRunnable:Ljava/lang/Runnable;
+    const/16 v0, 16
+  .line 44
+    iput v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mMaxScrollDistance:I
+  .line 45
+    invoke-static { }, Landroid/content/res/Resources;->getSystem()Landroid/content/res/Resources;
+    move-result-object v0
+    invoke-virtual { v0 }, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    move-result-object v0
+    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
+    const/high16 v1, 16992
+    mul-float/2addr v0, v1
+    float-to-int v0, v0
+    iput v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mAutoScrollDistance:I
+    const/4 v0, 0
+  .line 46
+    iput v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTouchRegionTopOffset:I
+  .line 47
+    iput v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTouchRegionBottomOffset:I
+    const/4 v0, 1
+  .line 48
+    iput-boolean v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollAboveTopRegion:Z
+  .line 49
+    iput-boolean v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollBelowTopRegion:Z
+  .line 53
+    invoke-direct { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->reset()V
+    return-void
+.end method
+
+.method static synthetic access$000(Lcom/luck/picture/lib/widget/SlideSelectTouchListener;)Landroid/widget/OverScroller;
+  .registers 1
+  .line 19
+    iget-object p0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScroller:Landroid/widget/OverScroller;
+    return-object p0
+.end method
+
+.method static synthetic access$100(Lcom/luck/picture/lib/widget/SlideSelectTouchListener;)I
+  .registers 1
+  .line 19
+    iget p0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollDistance:I
+    return p0
+.end method
+
+.method static synthetic access$200(Lcom/luck/picture/lib/widget/SlideSelectTouchListener;I)V
+  .registers 2
+  .line 19
+    invoke-direct { p0, p1 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->scrollBy(I)V
+    return-void
+.end method
+
+.method static synthetic access$300(Lcom/luck/picture/lib/widget/SlideSelectTouchListener;)Landroidx/recyclerview/widget/RecyclerView;
+  .registers 1
+  .line 19
+    iget-object p0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+    return-object p0
+.end method
+
+.method static synthetic access$400(Lcom/luck/picture/lib/widget/SlideSelectTouchListener;)Ljava/lang/Runnable;
+  .registers 1
+  .line 19
+    iget-object p0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollRunnable:Ljava/lang/Runnable;
+    return-object p0
+.end method
+
+.method private changeSelectedRange(Landroidx/recyclerview/widget/RecyclerView;FF)V
+  .registers 4
+  .line 245
+    invoke-virtual { p1, p2, p3 }, Landroidx/recyclerview/widget/RecyclerView;->findChildViewUnder(FF)Landroid/view/View;
+    move-result-object p2
+    if-eqz p2, :L0
+  .line 247
+    invoke-virtual { p1, p2 }, Landroidx/recyclerview/widget/RecyclerView;->getChildAdapterPosition(Landroid/view/View;)I
+    move-result p1
+    iget p2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mHeaderViewCount:I
+    sub-int/2addr p1, p2
+    const/4 p2, -1
+    if-eq p1, p2, :L0
+  .line 248
+    iget p2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mEnd:I
+    if-eq p2, p1, :L0
+  .line 249
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mEnd:I
+  .line 250
+    invoke-direct { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->notifySelectRangeChange()V
+  :L0
+    return-void
+.end method
+
+.method private changeSelectedRange(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/MotionEvent;)V
+  .registers 4
+  .line 241
+    invoke-virtual { p2 }, Landroid/view/MotionEvent;->getX()F
+    move-result v0
+    invoke-virtual { p2 }, Landroid/view/MotionEvent;->getY()F
+    move-result p2
+    invoke-direct { p0, p1, v0, p2 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->changeSelectedRange(Landroidx/recyclerview/widget/RecyclerView;FF)V
+    return-void
+.end method
+
+.method private initScroller(Landroid/content/Context;)V
+  .registers 4
+  .line 202
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScroller:Landroid/widget/OverScroller;
+    if-nez v0, :L0
+  .line 203
+    new-instance v0, Landroid/widget/OverScroller;
+    new-instance v1, Landroid/view/animation/LinearInterpolator;
+    invoke-direct { v1 }, Landroid/view/animation/LinearInterpolator;-><init>()V
+    invoke-direct { v0, p1, v1 }, Landroid/widget/OverScroller;-><init>(Landroid/content/Context;Landroid/view/animation/Interpolator;)V
+    iput-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScroller:Landroid/widget/OverScroller;
+  :L0
+    return-void
+.end method
+
+.method private notifySelectRangeChange()V
+  .registers 8
+  .line 303
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+    if-nez v0, :L0
+    goto :L10
+  :L0
+  .line 306
+    iget v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mStart:I
+    const/4 v1, -1
+    if-eq v0, v1, :L10
+    iget v2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mEnd:I
+    if-ne v2, v1, :L1
+    goto :L10
+  :L1
+  .line 311
+    invoke-static { v0, v2 }, Ljava/lang/Math;->min(II)I
+    move-result v0
+  .line 312
+    iget v2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mStart:I
+    iget v3, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mEnd:I
+    invoke-static { v2, v3 }, Ljava/lang/Math;->max(II)I
+    move-result v2
+    if-gez v0, :L2
+    goto :L10
+  :L2
+  .line 316
+    iget v3, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastStart:I
+    const/4 v4, 1
+    if-eq v3, v1, :L7
+    iget v5, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastEnd:I
+    if-ne v5, v1, :L3
+    goto :L7
+  :L3
+    const/4 v1, 0
+    if-le v0, v3, :L4
+  .line 324
+    iget-object v5, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+    add-int/lit8 v6, v0, -1
+    invoke-interface { v5, v3, v6, v1 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;->onSelectChange(IIZ)V
+    goto :L5
+  :L4
+    if-ge v0, v3, :L5
+  .line 326
+    iget-object v5, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+    sub-int/2addr v3, v4
+    invoke-interface { v5, v0, v3, v4 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;->onSelectChange(IIZ)V
+  :L5
+  .line 329
+    iget v3, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastEnd:I
+    if-le v2, v3, :L6
+  .line 330
+    iget-object v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+    add-int/2addr v3, v4
+    invoke-interface { v1, v3, v2, v4 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;->onSelectChange(IIZ)V
+    goto :L9
+  :L6
+    if-ge v2, v3, :L9
+  .line 332
+    iget-object v4, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+    add-int/lit8 v5, v2, 1
+    invoke-interface { v4, v5, v3, v1 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;->onSelectChange(IIZ)V
+    goto :L9
+  :L7
+    sub-int v1, v2, v0
+    if-ne v1, v4, :L8
+  .line 318
+    iget-object v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+    invoke-interface { v1, v0, v0, v4 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;->onSelectChange(IIZ)V
+    goto :L9
+  :L8
+  .line 320
+    iget-object v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+    invoke-interface { v1, v0, v2, v4 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;->onSelectChange(IIZ)V
+  :L9
+  .line 336
+    iput v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastStart:I
+  .line 337
+    iput v2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastEnd:I
+  :L10
+    return-void
+.end method
+
+.method private processAutoScroll(Landroid/view/MotionEvent;)V
+  .registers 7
+  .line 257
+    invoke-virtual { p1 }, Landroid/view/MotionEvent;->getY()F
+    move-result v0
+    float-to-int v0, v0
+  .line 259
+    iget v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTopBoundFrom:I
+    const/4 v2, 1
+    if-lt v0, v1, :L0
+    iget v3, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTopBoundTo:I
+    if-gt v0, v3, :L0
+  .line 260
+    invoke-virtual { p1 }, Landroid/view/MotionEvent;->getX()F
+    move-result v1
+    iput v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastX:F
+  .line 261
+    invoke-virtual { p1 }, Landroid/view/MotionEvent;->getY()F
+    move-result p1
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastY:F
+  .line 262
+    iget p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTopBoundTo:I
+    int-to-float v1, p1
+    iget v3, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTopBoundFrom:I
+    int-to-float v4, v3
+    sub-float/2addr v1, v4
+    int-to-float v0, v0
+    int-to-float v4, v3
+    sub-float/2addr v0, v4
+    sub-float/2addr v1, v0
+    int-to-float p1, p1
+    int-to-float v0, v3
+    sub-float/2addr p1, v0
+    div-float/2addr v1, p1
+  .line 263
+    iget p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mMaxScrollDistance:I
+    int-to-float p1, p1
+    mul-float/2addr p1, v1
+    const/high16 v0, -16512
+    mul-float/2addr p1, v0
+    float-to-int p1, p1
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollDistance:I
+  .line 264
+    iget-boolean p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInTopSpot:Z
+    if-nez p1, :L3
+  .line 265
+    iput-boolean v2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInTopSpot:Z
+  .line 266
+    invoke-virtual { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->startAutoScroll()V
+    return-void
+  :L0
+  .line 268
+    iget-boolean v3, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollAboveTopRegion:Z
+    if-eqz v3, :L1
+    if-ge v0, v1, :L1
+  .line 269
+    invoke-virtual { p1 }, Landroid/view/MotionEvent;->getX()F
+    move-result v0
+    iput v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastX:F
+  .line 270
+    invoke-virtual { p1 }, Landroid/view/MotionEvent;->getY()F
+    move-result p1
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastY:F
+  .line 271
+    iget p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mMaxScrollDistance:I
+    mul-int/lit8 p1, p1, -1
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollDistance:I
+  .line 272
+    iget-boolean p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInTopSpot:Z
+    if-nez p1, :L3
+  .line 273
+    iput-boolean v2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInTopSpot:Z
+  .line 274
+    invoke-virtual { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->startAutoScroll()V
+    return-void
+  :L1
+  .line 276
+    iget v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mBottomBoundFrom:I
+    if-lt v0, v1, :L2
+    iget v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mBottomBoundTo:I
+    if-gt v0, v1, :L2
+  .line 277
+    invoke-virtual { p1 }, Landroid/view/MotionEvent;->getX()F
+    move-result v1
+    iput v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastX:F
+  .line 278
+    invoke-virtual { p1 }, Landroid/view/MotionEvent;->getY()F
+    move-result p1
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastY:F
+    int-to-float p1, v0
+  .line 279
+    iget v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mBottomBoundFrom:I
+    int-to-float v1, v0
+    sub-float/2addr p1, v1
+    iget v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mBottomBoundTo:I
+    int-to-float v1, v1
+    int-to-float v0, v0
+    sub-float/2addr v1, v0
+    div-float/2addr p1, v1
+  .line 280
+    iget v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mMaxScrollDistance:I
+    int-to-float v0, v0
+    mul-float/2addr v0, p1
+    float-to-int p1, v0
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollDistance:I
+  .line 281
+    iget-boolean p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInBottomSpot:Z
+    if-nez p1, :L3
+  .line 282
+    iput-boolean v2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInBottomSpot:Z
+  .line 283
+    invoke-virtual { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->startAutoScroll()V
+    return-void
+  :L2
+  .line 285
+    iget-boolean v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollBelowTopRegion:Z
+    if-eqz v1, :L4
+    iget v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mBottomBoundTo:I
+    if-le v0, v1, :L4
+  .line 286
+    invoke-virtual { p1 }, Landroid/view/MotionEvent;->getX()F
+    move-result v0
+    iput v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastX:F
+  .line 287
+    invoke-virtual { p1 }, Landroid/view/MotionEvent;->getY()F
+    move-result p1
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastY:F
+  .line 288
+    iget p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mMaxScrollDistance:I
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollDistance:I
+  .line 289
+    iget-boolean p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInTopSpot:Z
+    if-nez p1, :L3
+  .line 290
+    iput-boolean v2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInTopSpot:Z
+  .line 291
+    invoke-virtual { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->startAutoScroll()V
+  :L3
+    return-void
+  :L4
+    const/4 p1, 0
+  .line 294
+    iput-boolean p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInBottomSpot:Z
+  .line 295
+    iput-boolean p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInTopSpot:Z
+    const/4 p1, 1
+  .line 296
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastX:F
+  .line 297
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastY:F
+  .line 298
+    invoke-virtual { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->stopAutoScroll()V
+    return-void
+.end method
+
+.method private reset()V
+  .registers 4
+    const/4 v0, 0
+  .line 341
+    invoke-virtual { p0, v0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->setActive(Z)V
+  .line 342
+    iget-object v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+    if-eqz v1, :L0
+    instance-of v2, v1, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnAdvancedSlideSelectListener;
+    if-eqz v2, :L0
+  .line 343
+    check-cast v1, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnAdvancedSlideSelectListener;
+    iget v2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mEnd:I
+    invoke-interface { v1, v2 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnAdvancedSlideSelectListener;->onSelectionFinished(I)V
+  :L0
+    const/4 v1, -1
+  .line 344
+    iput v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mStart:I
+  .line 345
+    iput v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mEnd:I
+  .line 346
+    iput v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastStart:I
+  .line 347
+    iput v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastEnd:I
+  .line 348
+    iput-boolean v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInTopSpot:Z
+  .line 349
+    iput-boolean v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInBottomSpot:Z
+    const/4 v0, 1
+  .line 350
+    iput v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastX:F
+  .line 351
+    iput v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastY:F
+  .line 352
+    invoke-virtual { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->stopAutoScroll()V
+    return-void
+.end method
+
+.method private scrollBy(I)V
+  .registers 4
+    if-lez p1, :L0
+  .line 362
+    iget v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mMaxScrollDistance:I
+    invoke-static { p1, v0 }, Ljava/lang/Math;->min(II)I
+    move-result p1
+    goto :L1
+  :L0
+  .line 364
+    iget v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mMaxScrollDistance:I
+    neg-int v0, v0
+    invoke-static { p1, v0 }, Ljava/lang/Math;->max(II)I
+    move-result p1
+  :L1
+  .line 365
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+    const/4 v1, 0
+    invoke-virtual { v0, v1, p1 }, Landroidx/recyclerview/widget/RecyclerView;->scrollBy(II)V
+  .line 366
+    iget p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastX:F
+    const/4 v0, 1
+    cmpl-float v1, p1, v0
+    if-eqz v1, :L2
+    iget v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastY:F
+    cmpl-float v0, v1, v0
+    if-eqz v0, :L2
+  .line 367
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+    invoke-direct { p0, v0, p1, v1 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->changeSelectedRange(Landroidx/recyclerview/widget/RecyclerView;FF)V
+  :L2
+    return-void
+.end method
+
+.method public onInterceptTouchEvent(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/MotionEvent;)Z
+  .registers 5
+  .line 169
+    iget-boolean v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->isActive:Z
+    if-eqz v0, :L3
+    invoke-virtual { p1 }, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
+    move-result-object v0
+    if-eqz v0, :L3
+    invoke-virtual { p1 }, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
+    move-result-object v0
+    invoke-virtual { v0 }, Landroidx/recyclerview/widget/RecyclerView$Adapter;->getItemCount()I
+    move-result v0
+    if-nez v0, :L0
+    goto :L3
+  :L0
+  .line 172
+    invoke-virtual { p2 }, Landroid/view/MotionEvent;->getAction()I
+    move-result p2
+    if-eqz p2, :L1
+    const/4 v0, 5
+    if-eq p2, v0, :L1
+    goto :L2
+  :L1
+  .line 176
+    invoke-direct { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->reset()V
+  :L2
+  .line 180
+    iput-object p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+  .line 181
+    invoke-virtual { p1 }, Landroidx/recyclerview/widget/RecyclerView;->getHeight()I
+    move-result p1
+  .line 182
+    iget p2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTouchRegionTopOffset:I
+    iput p2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTopBoundFrom:I
+  .line 183
+    iget v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mAutoScrollDistance:I
+    add-int/2addr p2, v0
+    iput p2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTopBoundTo:I
+  .line 184
+    iget p2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTouchRegionBottomOffset:I
+    add-int v1, p1, p2
+    sub-int/2addr v1, v0
+    iput v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mBottomBoundFrom:I
+    add-int/2addr p1, p2
+  .line 185
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mBottomBoundTo:I
+    const/4 p1, 1
+    return p1
+  :L3
+    const/4 p1, 0
+    return p1
+.end method
+
+.method public onRequestDisallowInterceptTouchEvent(Z)V
+  .registers 2
+    return-void
+.end method
+
+.method public onTouchEvent(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/MotionEvent;)V
+  .registers 5
+  .line 220
+    iget-boolean v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->isActive:Z
+    if-nez v0, :L0
+  .line 221
+    invoke-direct { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->reset()V
+    return-void
+  :L0
+  .line 225
+    invoke-virtual { p2 }, Landroid/view/MotionEvent;->getAction()I
+    move-result v0
+    const/4 v1, 1
+    if-eq v0, v1, :L3
+    const/4 v1, 2
+    if-eq v0, v1, :L1
+    const/4 p1, 3
+    if-eq v0, p1, :L3
+    const/4 p1, 6
+    if-eq v0, p1, :L3
+    return-void
+  :L1
+  .line 228
+    iget-boolean v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInTopSpot:Z
+    if-nez v0, :L2
+    iget-boolean v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mInBottomSpot:Z
+    if-nez v0, :L2
+  .line 229
+    invoke-direct { p0, p1, p2 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->changeSelectedRange(Landroidx/recyclerview/widget/RecyclerView;Landroid/view/MotionEvent;)V
+  :L2
+  .line 230
+    invoke-direct { p0, p2 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->processAutoScroll(Landroid/view/MotionEvent;)V
+    return-void
+  :L3
+  .line 235
+    invoke-direct { p0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->reset()V
+    return-void
+.end method
+
+.method public setActive(Z)V
+  .registers 2
+  .line 371
+    iput-boolean p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->isActive:Z
+    return-void
+.end method
+
+.method public setRecyclerViewHeaderCount(I)Lcom/luck/picture/lib/widget/SlideSelectTouchListener;
+  .registers 2
+  .line 62
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mHeaderViewCount:I
+    return-object p0
+.end method
+
+.method public startAutoScroll()V
+  .registers 9
+  .line 190
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+    if-nez v0, :L0
+    goto :L1
+  :L0
+  .line 193
+    invoke-virtual { v0 }, Landroidx/recyclerview/widget/RecyclerView;->getContext()Landroid/content/Context;
+    move-result-object v0
+    invoke-direct { p0, v0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->initScroller(Landroid/content/Context;)V
+  .line 194
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScroller:Landroid/widget/OverScroller;
+    invoke-virtual { v0 }, Landroid/widget/OverScroller;->isFinished()Z
+    move-result v0
+    if-eqz v0, :L1
+  .line 195
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+    iget-object v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollRunnable:Ljava/lang/Runnable;
+    invoke-virtual { v0, v1 }, Landroidx/recyclerview/widget/RecyclerView;->removeCallbacks(Ljava/lang/Runnable;)Z
+  .line 196
+    iget-object v2, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScroller:Landroid/widget/OverScroller;
+    invoke-virtual { v2 }, Landroid/widget/OverScroller;->getCurrY()I
+    move-result v4
+    const/16 v6, 5000
+    const v7, 100000
+    const/4 v3, 0
+    const/4 v5, 0
+    invoke-virtual/range { v2 .. v7 }, Landroid/widget/OverScroller;->startScroll(IIIII)V
+  .line 197
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+    iget-object v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollRunnable:Ljava/lang/Runnable;
+    invoke-static { v0, v1 }, Landroidx/core/view/ViewCompat;->postOnAnimation(Landroid/view/View;Ljava/lang/Runnable;)V
+  :L1
+    return-void
+.end method
+
+.method public startSlideSelection(I)V
+  .registers 4
+    const/4 v0, 1
+  .line 157
+    invoke-virtual { p0, v0 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->setActive(Z)V
+  .line 158
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mStart:I
+  .line 159
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mEnd:I
+  .line 160
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastStart:I
+  .line 161
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mLastEnd:I
+  .line 162
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+    if-eqz v0, :L0
+    instance-of v1, v0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnAdvancedSlideSelectListener;
+    if-eqz v1, :L0
+  .line 163
+    check-cast v0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnAdvancedSlideSelectListener;
+    invoke-interface { v0, p1 }, Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnAdvancedSlideSelectListener;->onSelectionStarted(I)V
+  :L0
+    return-void
+.end method
+
+.method public stopAutoScroll()V
+  .catch Ljava/lang/Exception; { :L0 .. :L1 } :L2
+  .registers 3
+  :L0
+  .line 209
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScroller:Landroid/widget/OverScroller;
+    if-eqz v0, :L3
+    invoke-virtual { v0 }, Landroid/widget/OverScroller;->isFinished()Z
+    move-result v0
+    if-nez v0, :L3
+  .line 210
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+    iget-object v1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollRunnable:Ljava/lang/Runnable;
+    invoke-virtual { v0, v1 }, Landroidx/recyclerview/widget/RecyclerView;->removeCallbacks(Ljava/lang/Runnable;)Z
+  .line 211
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScroller:Landroid/widget/OverScroller;
+    invoke-virtual { v0 }, Landroid/widget/OverScroller;->abortAnimation()V
+  :L1
+    return-void
+  :L2
+    move-exception v0
+  .line 214
+    invoke-virtual { v0 }, Ljava/lang/Exception;->printStackTrace()V
+  :L3
+    return-void
+.end method
+
+.method public withBottomOffset(I)Lcom/luck/picture/lib/widget/SlideSelectTouchListener;
+  .registers 2
+  .line 122
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTouchRegionBottomOffset:I
+    return-object p0
+.end method
+
+.method public withMaxScrollDistance(I)Lcom/luck/picture/lib/widget/SlideSelectTouchListener;
+  .registers 2
+  .line 85
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mMaxScrollDistance:I
+    return-object p0
+.end method
+
+.method public withScrollAboveTopRegion(Z)Lcom/luck/picture/lib/widget/SlideSelectTouchListener;
+  .registers 2
+  .line 134
+    iput-boolean p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollAboveTopRegion:Z
+    return-object p0
+.end method
+
+.method public withScrollBelowTopRegion(Z)Lcom/luck/picture/lib/widget/SlideSelectTouchListener;
+  .registers 2
+  .line 146
+    iput-boolean p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mScrollBelowTopRegion:Z
+    return-object p0
+.end method
+
+.method public withSelectListener(Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;)Lcom/luck/picture/lib/widget/SlideSelectTouchListener;
+  .registers 2
+  .line 73
+    iput-object p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mSelectListener:Lcom/luck/picture/lib/widget/SlideSelectTouchListener$OnSlideSelectListener;
+    return-object p0
+.end method
+
+.method public withTopOffset(I)Lcom/luck/picture/lib/widget/SlideSelectTouchListener;
+  .registers 2
+  .line 109
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mTouchRegionTopOffset:I
+    return-object p0
+.end method
+
+.method public withTouchRegion(I)Lcom/luck/picture/lib/widget/SlideSelectTouchListener;
+  .registers 2
+  .line 97
+    iput p1, p0, Lcom/luck/picture/lib/widget/SlideSelectTouchListener;->mAutoScrollDistance:I
+    return-object p0
+.end method

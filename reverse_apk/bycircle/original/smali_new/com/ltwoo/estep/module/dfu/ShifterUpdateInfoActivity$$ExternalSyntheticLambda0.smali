@@ -1,0 +1,22 @@
+.class public final synthetic Lcom/ltwoo/estep/module/dfu/ShifterUpdateInfoActivity$$ExternalSyntheticLambda0;
+.super Ljava/lang/Object;
+.implements Ljava/lang/Runnable;
+.source "D8$$SyntheticClass"
+
+.field public final synthetic f$0:Lcom/ltwoo/estep/module/dfu/ShifterUpdateInfoActivity;
+
+.method public synthetic constructor <init>(Lcom/ltwoo/estep/module/dfu/ShifterUpdateInfoActivity;)V
+  .registers 2
+  .line 0
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    iput-object p1, p0, Lcom/ltwoo/estep/module/dfu/ShifterUpdateInfoActivity$$ExternalSyntheticLambda0;->f$0:Lcom/ltwoo/estep/module/dfu/ShifterUpdateInfoActivity;
+    return-void
+.end method
+
+.method public final run()V
+  .registers 2
+  .line 0
+    iget-object v0, p0, Lcom/ltwoo/estep/module/dfu/ShifterUpdateInfoActivity$$ExternalSyntheticLambda0;->f$0:Lcom/ltwoo/estep/module/dfu/ShifterUpdateInfoActivity;
+    invoke-static { v0 }, Lcom/ltwoo/estep/module/dfu/ShifterUpdateInfoActivity;->$r8$lambda$yW9Kmvr0budmHhPB8qlIk\u002dk6d4E(Lcom/ltwoo/estep/module/dfu/ShifterUpdateInfoActivity;)V
+    return-void
+.end method

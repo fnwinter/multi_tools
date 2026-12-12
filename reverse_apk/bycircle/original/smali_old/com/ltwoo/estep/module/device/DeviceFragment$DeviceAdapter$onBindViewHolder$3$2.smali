@@ -1,0 +1,70 @@
+.class public final Lcom/ltwoo/estep/module/device/DeviceFragment$DeviceAdapter$onBindViewHolder$3$2;
+.super Lcom/kongzue/dialogx/interfaces/DialogLifecycleCallback;
+.source "DeviceFragment.kt"
+
+.annotation system Ldalvik/annotation/EnclosingMethod;
+  value = Lcom/ltwoo/estep/module/device/DeviceFragment$DeviceAdapter;->onBindViewHolder(Lcom/ltwoo/estep/module/device/DeviceFragment$DeviceAdapter$VH;ILcom/ltwoo/estep/module/device/DeviceListBean$DataBean;)V
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 25
+  name = null
+.end annotation
+.annotation system Ldalvik/annotation/Signature;
+  value = {
+    "Lcom/kongzue/dialogx/interfaces/DialogLifecycleCallback<",
+    "Lcom/kongzue/dialogx/dialogs/CustomDialog;",
+    ">;"
+  }
+.end annotation
+.annotation runtime Lkotlin/Metadata;
+  d1 = {
+    "\u0000\u0017\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0008\u0002*\u0001\u0000\u0008\n\u0018\u00002\u0008\u0012\u0004\u0012\u00020\u00020\u0001J\u0012\u0010\u0003\u001a\u00020\u00042\u0008\u0010\u0005\u001a\u0004\u0018\u00010\u0002H\u0016\u00a8\u0006\u0006"
+  }
+  d2 = {
+    "com/ltwoo/estep/module/device/DeviceFragment$DeviceAdapter$onBindViewHolder$3$2",
+    "Lcom/kongzue/dialogx/interfaces/DialogLifecycleCallback;",
+    "Lcom/kongzue/dialogx/dialogs/CustomDialog;",
+    "onDismiss",
+    "",
+    "dialog",
+    "app_ltwooGoogleRelease"
+  }
+  k = 1
+  mv = {
+    2,
+    1,
+    0
+  }
+  xi = 48
+.end annotation
+
+.field final synthetic $itemView:Lcom/ltwoo/estep/databinding/ItemDeviceBinding;
+
+.method constructor <init>(Lcom/ltwoo/estep/databinding/ItemDeviceBinding;)V
+  .registers 2
+    iput-object p1, p0, Lcom/ltwoo/estep/module/device/DeviceFragment$DeviceAdapter$onBindViewHolder$3$2;->$itemView:Lcom/ltwoo/estep/databinding/ItemDeviceBinding;
+  .line 405
+    invoke-direct { p0 }, Lcom/kongzue/dialogx/interfaces/DialogLifecycleCallback;-><init>()V
+    return-void
+.end method
+
+.method public onDismiss(Lcom/kongzue/dialogx/dialogs/CustomDialog;)V
+  .registers 3
+  .line 407
+    check-cast p1, Lcom/kongzue/dialogx/interfaces/BaseDialog;
+    invoke-super { p0, p1 }, Lcom/kongzue/dialogx/interfaces/DialogLifecycleCallback;->onDismiss(Lcom/kongzue/dialogx/interfaces/BaseDialog;)V
+  .line 408
+    iget-object p1, p0, Lcom/ltwoo/estep/module/device/DeviceFragment$DeviceAdapter$onBindViewHolder$3$2;->$itemView:Lcom/ltwoo/estep/databinding/ItemDeviceBinding;
+    iget-object p1, p1, Lcom/ltwoo/estep/databinding/ItemDeviceBinding;->swipeLayout:Lcom/ltwoo/estep/view/SwipeRevealLayout;
+    const/4 v0, 1
+    invoke-virtual { p1, v0 }, Lcom/ltwoo/estep/view/SwipeRevealLayout;->close(Z)V
+    return-void
+.end method
+
+.method public bridge synthetic onDismiss(Lcom/kongzue/dialogx/interfaces/BaseDialog;)V
+  .registers 2
+  .line 405
+    check-cast p1, Lcom/kongzue/dialogx/dialogs/CustomDialog;
+    invoke-virtual { p0, p1 }, Lcom/ltwoo/estep/module/device/DeviceFragment$DeviceAdapter$onBindViewHolder$3$2;->onDismiss(Lcom/kongzue/dialogx/dialogs/CustomDialog;)V
+    return-void
+.end method

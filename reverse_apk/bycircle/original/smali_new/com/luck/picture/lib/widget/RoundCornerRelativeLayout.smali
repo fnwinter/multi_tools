@@ -1,0 +1,162 @@
+.class public Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;
+.super Landroid/widget/RelativeLayout;
+.source "RoundCornerRelativeLayout.java"
+
+.field private final cornerSize:F
+
+.field private final isBottomNormal:Z
+
+.field private final isTopNormal:Z
+
+.field private final mRect:Landroid/graphics/RectF;
+
+.field private final path:Landroid/graphics/Path;
+
+.method public constructor <init>(Landroid/content/Context;)V
+  .registers 3
+    const/4 v0, 0
+  .line 26
+    invoke-direct { p0, p1, v0 }, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+  .registers 4
+    const/4 v0, 0
+  .line 30
+    invoke-direct { p0, p1, p2, v0 }, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+  .registers 6
+  .line 34
+    invoke-direct { p0, p1, p2, p3 }, Landroid/widget/RelativeLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+  .line 23
+    new-instance v0, Landroid/graphics/RectF;
+    invoke-direct { v0 }, Landroid/graphics/RectF;-><init>()V
+    iput-object v0, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->mRect:Landroid/graphics/RectF;
+  .line 35
+    invoke-virtual { p1 }, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+    move-result-object p1
+    sget-object v0, Lcom/luck/picture/lib/R$styleable;->PictureRoundCornerRelativeLayout:[I
+    const/4 v1, 0
+    invoke-virtual { p1, p2, v0, p3, v1 }, Landroid/content/res/Resources$Theme;->obtainStyledAttributes(Landroid/util/AttributeSet;[III)Landroid/content/res/TypedArray;
+    move-result-object p1
+  .line 36
+    sget p2, Lcom/luck/picture/lib/R$styleable;->PictureRoundCornerRelativeLayout_psCorners:I
+    const/4 p3, 0
+    invoke-virtual { p1, p2, p3 }, Landroid/content/res/TypedArray;->getDimension(IF)F
+    move-result p2
+    iput p2, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->cornerSize:F
+  .line 37
+    sget p2, Lcom/luck/picture/lib/R$styleable;->PictureRoundCornerRelativeLayout_psTopNormal:I
+    invoke-virtual { p1, p2, v1 }, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
+    move-result p2
+    iput-boolean p2, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->isTopNormal:Z
+  .line 38
+    sget p2, Lcom/luck/picture/lib/R$styleable;->PictureRoundCornerRelativeLayout_psBottomNormal:I
+    invoke-virtual { p1, p2, v1 }, Landroid/content/res/TypedArray;->getBoolean(IZ)Z
+    move-result p2
+    iput-boolean p2, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->isBottomNormal:Z
+  .line 39
+    invoke-virtual { p1 }, Landroid/content/res/TypedArray;->recycle()V
+  .line 40
+    new-instance p1, Landroid/graphics/Path;
+    invoke-direct { p1 }, Landroid/graphics/Path;-><init>()V
+    iput-object p1, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->path:Landroid/graphics/Path;
+    return-void
+.end method
+
+.method protected dispatchDraw(Landroid/graphics/Canvas;)V
+  .registers 3
+  .line 66
+    invoke-virtual { p1 }, Landroid/graphics/Canvas;->save()I
+  .line 67
+    iget-object v0, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->path:Landroid/graphics/Path;
+    invoke-virtual { p1, v0 }, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
+  .line 68
+    invoke-super { p0, p1 }, Landroid/widget/RelativeLayout;->dispatchDraw(Landroid/graphics/Canvas;)V
+  .line 69
+    invoke-virtual { p1 }, Landroid/graphics/Canvas;->restore()V
+    return-void
+.end method
+
+.method protected onSizeChanged(IIII)V
+  .registers 15
+  .line 45
+    invoke-super { p0, p1, p2, p3, p4 }, Landroid/widget/RelativeLayout;->onSizeChanged(IIII)V
+  .line 46
+    iget-object p3, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->path:Landroid/graphics/Path;
+    invoke-virtual { p3 }, Landroid/graphics/Path;->reset()V
+  .line 47
+    iget-object p3, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->mRect:Landroid/graphics/RectF;
+    int-to-float p1, p1
+    iput p1, p3, Landroid/graphics/RectF;->right:F
+  .line 48
+    iget-object p1, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->mRect:Landroid/graphics/RectF;
+    int-to-float p2, p2
+    iput p2, p1, Landroid/graphics/RectF;->bottom:F
+  .line 50
+    iget-boolean p1, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->isTopNormal:Z
+    if-nez p1, :L0
+    iget-boolean p2, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->isBottomNormal:Z
+    if-nez p2, :L0
+  .line 51
+    iget-object p1, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->path:Landroid/graphics/Path;
+    iget-object p2, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->mRect:Landroid/graphics/RectF;
+    iget p3, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->cornerSize:F
+    sget-object p4, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
+    invoke-virtual { p1, p2, p3, p3, p4 }, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Path$Direction;)V
+    return-void
+  :L0
+    const/4 p2, 7
+    const/4 p3, 6
+    const/4 p4, 5
+    const/4 v0, 4
+    const/4 v1, 3
+    const/4 v2, 2
+    const/4 v3, 1
+    const/4 v4, 0
+    const/16 v5, 8
+    const/4 v6, 0
+    if-eqz p1, :L1
+  .line 54
+    iget p1, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->cornerSize:F
+    new-array v7, v5, [F
+    aput v6, v7, v4
+    aput v6, v7, v3
+    aput v6, v7, v2
+    aput v6, v7, v1
+    aput p1, v7, v0
+    aput p1, v7, p4
+    aput p1, v7, p3
+    aput p1, v7, p2
+  .line 55
+    iget-object p1, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->path:Landroid/graphics/Path;
+    iget-object v8, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->mRect:Landroid/graphics/RectF;
+    sget-object v9, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
+    invoke-virtual { p1, v8, v7, v9 }, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;[FLandroid/graphics/Path$Direction;)V
+  :L1
+  .line 57
+    iget-boolean p1, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->isBottomNormal:Z
+    if-eqz p1, :L2
+  .line 58
+    iget p1, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->cornerSize:F
+    new-array v5, v5, [F
+    aput p1, v5, v4
+    aput p1, v5, v3
+    aput p1, v5, v2
+    aput p1, v5, v1
+    aput v6, v5, v0
+    aput v6, v5, p4
+    aput v6, v5, p3
+    aput v6, v5, p2
+  .line 59
+    iget-object p1, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->path:Landroid/graphics/Path;
+    iget-object p2, p0, Lcom/luck/picture/lib/widget/RoundCornerRelativeLayout;->mRect:Landroid/graphics/RectF;
+    sget-object p3, Landroid/graphics/Path$Direction;->CW:Landroid/graphics/Path$Direction;
+    invoke-virtual { p1, p2, v5, p3 }, Landroid/graphics/Path;->addRoundRect(Landroid/graphics/RectF;[FLandroid/graphics/Path$Direction;)V
+  :L2
+    return-void
+.end method

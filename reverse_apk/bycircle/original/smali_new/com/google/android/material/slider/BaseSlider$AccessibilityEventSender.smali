@@ -1,0 +1,61 @@
+.class Lcom/google/android/material/slider/BaseSlider$AccessibilityEventSender;
+.super Ljava/lang/Object;
+.implements Ljava/lang/Runnable;
+.source "BaseSlider.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/google/android/material/slider/BaseSlider;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 2
+  name = "AccessibilityEventSender"
+.end annotation
+
+.field final synthetic this$0:Lcom/google/android/material/slider/BaseSlider;
+
+.field virtualViewId:I
+
+.method private constructor <init>(Lcom/google/android/material/slider/BaseSlider;)V
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      4112
+    }
+    names = {
+      null
+    }
+  .end annotation
+  .registers 2
+  .line 4007
+    iput-object p1, p0, Lcom/google/android/material/slider/BaseSlider$AccessibilityEventSender;->this$0:Lcom/google/android/material/slider/BaseSlider;
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    const/4 p1, -1
+  .line 4008
+    iput p1, p0, Lcom/google/android/material/slider/BaseSlider$AccessibilityEventSender;->virtualViewId:I
+    return-void
+.end method
+
+.method synthetic constructor <init>(Lcom/google/android/material/slider/BaseSlider;Lcom/google/android/material/slider/BaseSlider$1;)V
+  .registers 3
+  .line 4007
+    invoke-direct { p0, p1 }, Lcom/google/android/material/slider/BaseSlider$AccessibilityEventSender;-><init>(Lcom/google/android/material/slider/BaseSlider;)V
+    return-void
+.end method
+
+.method public run()V
+  .registers 4
+  .line 4016
+    iget-object v0, p0, Lcom/google/android/material/slider/BaseSlider$AccessibilityEventSender;->this$0:Lcom/google/android/material/slider/BaseSlider;
+    invoke-static { v0 }, Lcom/google/android/material/slider/BaseSlider;->access$300(Lcom/google/android/material/slider/BaseSlider;)Lcom/google/android/material/slider/BaseSlider$AccessibilityHelper;
+    move-result-object v0
+    iget v1, p0, Lcom/google/android/material/slider/BaseSlider$AccessibilityEventSender;->virtualViewId:I
+    const/4 v2, 4
+    invoke-virtual { v0, v1, v2 }, Lcom/google/android/material/slider/BaseSlider$AccessibilityHelper;->sendEventForVirtualView(II)Z
+    return-void
+.end method
+
+.method setVirtualViewId(I)V
+  .registers 2
+  .line 4011
+    iput p1, p0, Lcom/google/android/material/slider/BaseSlider$AccessibilityEventSender;->virtualViewId:I
+    return-void
+.end method

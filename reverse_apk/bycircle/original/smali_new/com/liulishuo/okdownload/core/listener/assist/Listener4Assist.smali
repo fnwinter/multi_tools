@@ -1,0 +1,269 @@
+.class public Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;
+.super Ljava/lang/Object;
+.implements Lcom/liulishuo/okdownload/core/listener/assist/ListenerAssist;
+.source "Listener4Assist.java"
+
+.annotation system Ldalvik/annotation/MemberClasses;
+  value = {
+    Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;,
+    Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;,
+    Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;
+  }
+.end annotation
+.annotation system Ldalvik/annotation/Signature;
+  value = {
+    "<T:",
+    "Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;",
+    ">",
+    "Ljava/lang/Object;",
+    "Lcom/liulishuo/okdownload/core/listener/assist/ListenerAssist;"
+  }
+.end annotation
+
+.field private assistExtend:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;
+
+.field callback:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;
+
+.field private final modelHandler:Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+  .annotation system Ldalvik/annotation/Signature;
+    value = {
+      "Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler<",
+      "TT;>;"
+    }
+  .end annotation
+.end field
+
+.method public constructor <init>(Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler$ModelCreator;)V
+  .annotation system Ldalvik/annotation/Signature;
+    value = {
+      "(",
+      "Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler$ModelCreator<",
+      "TT;>;)V"
+    }
+  .end annotation
+  .registers 3
+  .line 38
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+  .line 39
+    new-instance v0, Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+    invoke-direct { v0, p1 }, Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;-><init>(Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler$ModelCreator;)V
+    iput-object v0, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->modelHandler:Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+    return-void
+.end method
+
+.method constructor <init>(Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;)V
+  .annotation system Ldalvik/annotation/Signature;
+    value = {
+      "(",
+      "Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler<",
+      "TT;>;)V"
+    }
+  .end annotation
+  .registers 2
+  .line 34
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+  .line 35
+    iput-object p1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->modelHandler:Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+    return-void
+.end method
+
+.method public fetchEnd(Lcom/liulishuo/okdownload/DownloadTask;I)V
+  .registers 5
+  .line 87
+    iget-object v0, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->modelHandler:Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+    invoke-virtual { p1 }, Lcom/liulishuo/okdownload/DownloadTask;->getInfo()Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;
+    move-result-object v1
+    invoke-virtual { v0, p1, v1 }, Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;->getOrRecoverModel(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;)Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler$ListenerModel;
+    move-result-object v0
+    check-cast v0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;
+    if-nez v0, :L0
+    goto :L2
+  :L0
+  .line 90
+    iget-object v1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->assistExtend:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;
+    if-eqz v1, :L1
+  .line 91
+    invoke-interface { v1, p1, p2, v0 }, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;->dispatchBlockEnd(Lcom/liulishuo/okdownload/DownloadTask;ILcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;)Z
+    move-result v1
+    if-eqz v1, :L1
+    goto :L2
+  :L1
+  .line 95
+    iget-object v1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->callback:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;
+    if-eqz v1, :L2
+  .line 96
+    iget-object v0, v0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;->info:Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;
+    invoke-virtual { v0, p2 }, Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;->getBlock(I)Lcom/liulishuo/okdownload/core/breakpoint/BlockInfo;
+    move-result-object v0
+    invoke-interface { v1, p1, p2, v0 }, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;->blockEnd(Lcom/liulishuo/okdownload/DownloadTask;ILcom/liulishuo/okdownload/core/breakpoint/BlockInfo;)V
+  :L2
+    return-void
+.end method
+
+.method public fetchProgress(Lcom/liulishuo/okdownload/DownloadTask;IJ)V
+  .registers 14
+  .line 67
+    iget-object v0, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->modelHandler:Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+    invoke-virtual { p1 }, Lcom/liulishuo/okdownload/DownloadTask;->getInfo()Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;
+    move-result-object v1
+    invoke-virtual { v0, p1, v1 }, Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;->getOrRecoverModel(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;)Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler$ListenerModel;
+    move-result-object v0
+    move-object v6, v0
+    check-cast v6, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;
+    if-nez v6, :L0
+    goto :L2
+  :L0
+  .line 70
+    iget-object v0, v6, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;->blockCurrentOffsetMap:Landroid/util/SparseArray;
+  .line 71
+    invoke-virtual { v0, p2 }, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+    move-result-object v0
+    check-cast v0, Ljava/lang/Long;
+    invoke-virtual { v0 }, Ljava/lang/Long;->longValue()J
+    move-result-wide v0
+    add-long v7, v0, p3
+  .line 72
+    iget-object v0, v6, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;->blockCurrentOffsetMap:Landroid/util/SparseArray;
+    invoke-static { v7, v8 }, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    move-result-object v1
+    invoke-virtual { v0, p2, v1 }, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
+  .line 73
+    iget-wide v0, v6, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;->currentOffset:J
+    add-long/2addr v0, p3
+    iput-wide v0, v6, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;->currentOffset:J
+  .line 75
+    iget-object v1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->assistExtend:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;
+    move-object v2, p1
+    move v3, p2
+    if-eqz v1, :L1
+    move-wide v4, p3
+  .line 76
+    invoke-interface/range { v1 .. v6 }, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;->dispatchFetchProgress(Lcom/liulishuo/okdownload/DownloadTask;IJLcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;)Z
+    move-result p1
+    if-eqz p1, :L1
+    goto :L2
+  :L1
+  .line 80
+    iget-object p1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->callback:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;
+    if-eqz p1, :L2
+  .line 81
+    invoke-interface { p1, v2, v3, v7, v8 }, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;->progressBlock(Lcom/liulishuo/okdownload/DownloadTask;IJ)V
+  .line 82
+    iget-object p1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->callback:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;
+    iget-wide p2, v6, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;->currentOffset:J
+    invoke-interface { p1, v2, p2, p3 }, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;->progress(Lcom/liulishuo/okdownload/DownloadTask;J)V
+  :L2
+    return-void
+.end method
+
+.method public getAssistExtend()Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;
+  .registers 2
+  .line 51
+    iget-object v0, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->assistExtend:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;
+    return-object v0
+.end method
+
+.method public infoReady(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;Z)V
+  .registers 6
+  .line 55
+    iget-object v0, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->modelHandler:Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+    invoke-virtual { v0, p1, p2 }, Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;->addAndGetModel(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;)Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler$ListenerModel;
+    move-result-object v0
+    check-cast v0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;
+  .line 57
+    iget-object v1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->assistExtend:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;
+    if-eqz v1, :L0
+  .line 58
+    invoke-interface { v1, p1, p2, p3, v0 }, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;->dispatchInfoReady(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;ZLcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;)Z
+    move-result v1
+    if-eqz v1, :L0
+    goto :L1
+  :L0
+  .line 62
+    iget-object v1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->callback:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;
+    if-eqz v1, :L1
+    invoke-interface { v1, p1, p2, p3, v0 }, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;->infoReady(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;ZLcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;)V
+  :L1
+    return-void
+.end method
+
+.method public isAlwaysRecoverAssistModel()Z
+  .registers 2
+  .line 112
+    iget-object v0, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->modelHandler:Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+    invoke-virtual { v0 }, Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;->isAlwaysRecoverAssistModel()Z
+    move-result v0
+    return v0
+.end method
+
+.method public setAlwaysRecoverAssistModel(Z)V
+  .registers 3
+  .line 116
+    iget-object v0, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->modelHandler:Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+    invoke-virtual { v0, p1 }, Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;->setAlwaysRecoverAssistModel(Z)V
+    return-void
+.end method
+
+.method public setAlwaysRecoverAssistModelIfNotSet(Z)V
+  .registers 3
+  .line 120
+    iget-object v0, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->modelHandler:Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+    invoke-virtual { v0, p1 }, Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;->setAlwaysRecoverAssistModelIfNotSet(Z)V
+    return-void
+.end method
+
+.method public setAssistExtend(Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;)V
+  .registers 2
+  .line 47
+    iput-object p1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->assistExtend:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;
+    return-void
+.end method
+
+.method public setCallback(Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;)V
+  .registers 2
+  .line 43
+    iput-object p1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->callback:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;
+    return-void
+.end method
+
+.method public declared-synchronized taskEnd(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/cause/EndCause;Ljava/lang/Exception;)V
+  .catchall { :L0 .. :L1 } :L4
+  .catchall { :L2 .. :L3 } :L4
+  .catchall { :L5 .. :L6 } :L4
+  .registers 6
+    monitor-enter p0
+  :L0
+  .line 102
+    iget-object v0, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->modelHandler:Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;
+    invoke-virtual { p1 }, Lcom/liulishuo/okdownload/DownloadTask;->getInfo()Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;
+    move-result-object v1
+    invoke-virtual { v0, p1, v1 }, Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler;->removeOrCreate(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/breakpoint/BreakpointInfo;)Lcom/liulishuo/okdownload/core/listener/assist/ListenerModelHandler$ListenerModel;
+    move-result-object v0
+    check-cast v0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;
+  .line 103
+    iget-object v1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->assistExtend:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;
+    if-eqz v1, :L2
+  .line 104
+    invoke-interface { v1, p1, p2, p3, v0 }, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$AssistExtend;->dispatchTaskEnd(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/cause/EndCause;Ljava/lang/Exception;Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;)Z
+    move-result v1
+  :L1
+    if-eqz v1, :L2
+  .line 105
+    monitor-exit p0
+    return-void
+  :L2
+  .line 108
+    iget-object v1, p0, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist;->callback:Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;
+    if-eqz v1, :L3
+    invoke-interface { v1, p1, p2, p3, v0 }, Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Callback;->taskEnd(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/cause/EndCause;Ljava/lang/Exception;Lcom/liulishuo/okdownload/core/listener/assist/Listener4Assist$Listener4Model;)V
+  :L3
+  .line 109
+    monitor-exit p0
+    return-void
+  :L4
+    move-exception p1
+  :L5
+    monitor-exit p0
+  :L6
+    throw p1
+.end method

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Wheels -->
+    <path
+        android:pathData="M26,62a11,11 0,1 0,22 0a11,11 0,1 0,-22 0z"
+        android:strokeWidth="3.5"
+        android:strokeColor="#000000"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M60,62a11,11 0,1 0,22 0a11,11 0,1 0,-22 0z"
+        android:strokeWidth="3.5"
+        android:strokeColor="#000000"
+        android:fillColor="#00000000" />
+    <!-- Frame: rear hub, bottom bracket, seat cluster, head tube, fork -->
+    <path
+        android:pathData="M37,62L52,62L47,46L37,62M47,46L66,46L52,62M66,46L71,62"
+        android:strokeWidth="3"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+    <!-- Seat post and saddle -->
+    <path
+        android:pathData="M47,46L46,42M42,42L50,42"
+        android:strokeWidth="3"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Stem and handlebar -->
+    <path
+        android:pathData="M66,46L64,40L70,40"
+        android:strokeWidth="3"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+    <!-- Hubs and crank -->
+    <path
+        android:pathData="M35.5,62a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0z M69.5,62a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0z M49.5,62a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0z"
+        android:fillColor="#000000" />
+</vector>

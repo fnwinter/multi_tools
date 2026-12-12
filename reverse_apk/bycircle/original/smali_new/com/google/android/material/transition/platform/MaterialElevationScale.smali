@@ -1,0 +1,169 @@
+.class public final Lcom/google/android/material/transition/platform/MaterialElevationScale;
+.super Lcom/google/android/material/transition/platform/MaterialVisibility;
+.source "MaterialElevationScale.java"
+
+.annotation system Ldalvik/annotation/Signature;
+  value = {
+    "Lcom/google/android/material/transition/platform/MaterialVisibility<",
+    "Lcom/google/android/material/transition/platform/ScaleProvider;",
+    ">;"
+  }
+.end annotation
+
+.field private final static DEFAULT_SCALE:F = 0.85F
+
+.field private final growing:Z
+
+.method public constructor <init>(Z)V
+  .registers 4
+  .line 38
+    invoke-static { p1 }, Lcom/google/android/material/transition/platform/MaterialElevationScale;->createPrimaryAnimatorProvider(Z)Lcom/google/android/material/transition/platform/ScaleProvider;
+    move-result-object v0
+    invoke-static { }, Lcom/google/android/material/transition/platform/MaterialElevationScale;->createSecondaryAnimatorProvider()Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;
+    move-result-object v1
+    invoke-direct { p0, v0, v1 }, Lcom/google/android/material/transition/platform/MaterialVisibility;-><init>(Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;)V
+  .line 39
+    iput-boolean p1, p0, Lcom/google/android/material/transition/platform/MaterialElevationScale;->growing:Z
+    return-void
+.end method
+
+.method private static createPrimaryAnimatorProvider(Z)Lcom/google/android/material/transition/platform/ScaleProvider;
+  .registers 2
+  .line 47
+    new-instance v0, Lcom/google/android/material/transition/platform/ScaleProvider;
+    invoke-direct { v0, p0 }, Lcom/google/android/material/transition/platform/ScaleProvider;-><init>(Z)V
+    const p0, 1062836634
+  .line 48
+    invoke-virtual { v0, p0 }, Lcom/google/android/material/transition/platform/ScaleProvider;->setOutgoingEndScale(F)V
+  .line 49
+    invoke-virtual { v0, p0 }, Lcom/google/android/material/transition/platform/ScaleProvider;->setIncomingStartScale(F)V
+    return-object v0
+.end method
+
+.method private static createSecondaryAnimatorProvider()Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;
+  .registers 1
+  .line 54
+    new-instance v0, Lcom/google/android/material/transition/platform/FadeProvider;
+    invoke-direct { v0 }, Lcom/google/android/material/transition/platform/FadeProvider;-><init>()V
+    return-object v0
+.end method
+
+.method public bridge synthetic addAdditionalAnimatorProvider(Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;)V
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      4096
+    }
+    names = {
+      null
+    }
+  .end annotation
+  .registers 2
+  .line 30
+    invoke-super { p0, p1 }, Lcom/google/android/material/transition/platform/MaterialVisibility;->addAdditionalAnimatorProvider(Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;)V
+    return-void
+.end method
+
+.method public bridge synthetic clearAdditionalAnimatorProvider()V
+  .registers 1
+  .line 30
+    invoke-super { p0 }, Lcom/google/android/material/transition/platform/MaterialVisibility;->clearAdditionalAnimatorProvider()V
+    return-void
+.end method
+
+.method public bridge synthetic getPrimaryAnimatorProvider()Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;
+  .registers 2
+  .line 30
+    invoke-super { p0 }, Lcom/google/android/material/transition/platform/MaterialVisibility;->getPrimaryAnimatorProvider()Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public bridge synthetic getSecondaryAnimatorProvider()Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;
+  .registers 2
+  .line 30
+    invoke-super { p0 }, Lcom/google/android/material/transition/platform/MaterialVisibility;->getSecondaryAnimatorProvider()Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public isGrowing()Z
+  .registers 2
+  .line 43
+    iget-boolean v0, p0, Lcom/google/android/material/transition/platform/MaterialElevationScale;->growing:Z
+    return v0
+.end method
+
+.method public bridge synthetic onAppear(Landroid/view/ViewGroup;Landroid/view/View;Landroid/transition/TransitionValues;Landroid/transition/TransitionValues;)Landroid/animation/Animator;
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      4096,
+      4096,
+      4096,
+      4096
+    }
+    names = {
+      null,
+      null,
+      null,
+      null
+    }
+  .end annotation
+  .registers 5
+  .line 30
+    invoke-super { p0, p1, p2, p3, p4 }, Lcom/google/android/material/transition/platform/MaterialVisibility;->onAppear(Landroid/view/ViewGroup;Landroid/view/View;Landroid/transition/TransitionValues;Landroid/transition/TransitionValues;)Landroid/animation/Animator;
+    move-result-object p1
+    return-object p1
+.end method
+
+.method public bridge synthetic onDisappear(Landroid/view/ViewGroup;Landroid/view/View;Landroid/transition/TransitionValues;Landroid/transition/TransitionValues;)Landroid/animation/Animator;
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      4096,
+      4096,
+      4096,
+      4096
+    }
+    names = {
+      null,
+      null,
+      null,
+      null
+    }
+  .end annotation
+  .registers 5
+  .line 30
+    invoke-super { p0, p1, p2, p3, p4 }, Lcom/google/android/material/transition/platform/MaterialVisibility;->onDisappear(Landroid/view/ViewGroup;Landroid/view/View;Landroid/transition/TransitionValues;Landroid/transition/TransitionValues;)Landroid/animation/Animator;
+    move-result-object p1
+    return-object p1
+.end method
+
+.method public bridge synthetic removeAdditionalAnimatorProvider(Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;)Z
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      4096
+    }
+    names = {
+      null
+    }
+  .end annotation
+  .registers 2
+  .line 30
+    invoke-super { p0, p1 }, Lcom/google/android/material/transition/platform/MaterialVisibility;->removeAdditionalAnimatorProvider(Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;)Z
+    move-result p1
+    return p1
+.end method
+
+.method public bridge synthetic setSecondaryAnimatorProvider(Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;)V
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      4096
+    }
+    names = {
+      null
+    }
+  .end annotation
+  .registers 2
+  .line 30
+    invoke-super { p0, p1 }, Lcom/google/android/material/transition/platform/MaterialVisibility;->setSecondaryAnimatorProvider(Lcom/google/android/material/transition/platform/VisibilityAnimatorProvider;)V
+    return-void
+.end method

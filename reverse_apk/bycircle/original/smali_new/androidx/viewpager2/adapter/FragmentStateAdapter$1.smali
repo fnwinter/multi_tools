@@ -1,0 +1,46 @@
+.class Landroidx/viewpager2/adapter/FragmentStateAdapter$1;
+.super Ljava/lang/Object;
+.implements Landroid/view/View$OnLayoutChangeListener;
+.source "FragmentStateAdapter.java"
+
+.annotation system Ldalvik/annotation/EnclosingMethod;
+  value = Landroidx/viewpager2/adapter/FragmentStateAdapter;->onBindViewHolder(Landroidx/viewpager2/adapter/FragmentViewHolder;I)V
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.field final synthetic this$0:Landroidx/viewpager2/adapter/FragmentStateAdapter;
+
+.field final synthetic val$container:Landroid/widget/FrameLayout;
+
+.field final synthetic val$holder:Landroidx/viewpager2/adapter/FragmentViewHolder;
+
+.method constructor <init>(Landroidx/viewpager2/adapter/FragmentStateAdapter;Landroid/widget/FrameLayout;Landroidx/viewpager2/adapter/FragmentViewHolder;)V
+  .registers 4
+  .line 184
+    iput-object p1, p0, Landroidx/viewpager2/adapter/FragmentStateAdapter$1;->this$0:Landroidx/viewpager2/adapter/FragmentStateAdapter;
+    iput-object p2, p0, Landroidx/viewpager2/adapter/FragmentStateAdapter$1;->val$container:Landroid/widget/FrameLayout;
+    iput-object p3, p0, Landroidx/viewpager2/adapter/FragmentStateAdapter$1;->val$holder:Landroidx/viewpager2/adapter/FragmentViewHolder;
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public onLayoutChange(Landroid/view/View;IIIIIIII)V
+  .registers 10
+  .line 188
+    iget-object p1, p0, Landroidx/viewpager2/adapter/FragmentStateAdapter$1;->val$container:Landroid/widget/FrameLayout;
+    invoke-virtual { p1 }, Landroid/widget/FrameLayout;->getParent()Landroid/view/ViewParent;
+    move-result-object p1
+    if-eqz p1, :L0
+  .line 189
+    iget-object p1, p0, Landroidx/viewpager2/adapter/FragmentStateAdapter$1;->val$container:Landroid/widget/FrameLayout;
+    invoke-virtual { p1, p0 }, Landroid/widget/FrameLayout;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
+  .line 190
+    iget-object p1, p0, Landroidx/viewpager2/adapter/FragmentStateAdapter$1;->this$0:Landroidx/viewpager2/adapter/FragmentStateAdapter;
+    iget-object p2, p0, Landroidx/viewpager2/adapter/FragmentStateAdapter$1;->val$holder:Landroidx/viewpager2/adapter/FragmentViewHolder;
+    invoke-virtual { p1, p2 }, Landroidx/viewpager2/adapter/FragmentStateAdapter;->placeFragmentInViewHolder(Landroidx/viewpager2/adapter/FragmentViewHolder;)V
+  :L0
+    return-void
+.end method

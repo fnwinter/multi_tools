@@ -1,0 +1,85 @@
+.class Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder$1;
+.super Ljava/lang/Object;
+.implements Ljava/lang/Runnable;
+.source "PreviewAudioHolder.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.field final synthetic this$0:Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+
+.method constructor <init>(Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;)V
+  .registers 2
+  .line 53
+    iput-object p1, p0, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder$1;->this$0:Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public run()V
+  .registers 7
+  .line 56
+    iget-object v0, p0, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder$1;->this$0:Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+    invoke-static { v0 }, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;->access$000(Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;)Landroid/media/MediaPlayer;
+    move-result-object v0
+    invoke-virtual { v0 }, Landroid/media/MediaPlayer;->getCurrentPosition()I
+    move-result v0
+    int-to-long v0, v0
+  .line 57
+    invoke-static { v0, v1 }, Lcom/luck/picture/lib/utils/DateUtils;->formatDurationTime(J)Ljava/lang/String;
+    move-result-object v2
+  .line 58
+    iget-object v3, p0, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder$1;->this$0:Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+    iget-object v3, v3, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;->tvCurrentTime:Landroid/widget/TextView;
+    invoke-virtual { v3 }, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+    move-result-object v3
+    invoke-static { v2, v3 }, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    move-result v3
+    const-wide/16 v4, 1000
+    if-nez v3, :L1
+  .line 59
+    iget-object v3, p0, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder$1;->this$0:Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+    iget-object v3, v3, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;->tvCurrentTime:Landroid/widget/TextView;
+    invoke-virtual { v3, v2 }, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+  .line 60
+    iget-object v2, p0, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder$1;->this$0:Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+    invoke-static { v2 }, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;->access$000(Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;)Landroid/media/MediaPlayer;
+    move-result-object v2
+    invoke-virtual { v2 }, Landroid/media/MediaPlayer;->getDuration()I
+    move-result v2
+    int-to-long v2, v2
+    sub-long/2addr v2, v0
+    cmp-long v2, v2, v4
+    if-lez v2, :L0
+  .line 61
+    iget-object v2, p0, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder$1;->this$0:Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+    iget-object v2, v2, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;->seekBar:Landroid/widget/SeekBar;
+    long-to-int v3, v0
+    invoke-virtual { v2, v3 }, Landroid/widget/SeekBar;->setProgress(I)V
+    goto :L1
+  :L0
+  .line 63
+    iget-object v2, p0, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder$1;->this$0:Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+    iget-object v2, v2, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;->seekBar:Landroid/widget/SeekBar;
+    iget-object v3, p0, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder$1;->this$0:Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+    invoke-static { v3 }, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;->access$000(Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;)Landroid/media/MediaPlayer;
+    move-result-object v3
+    invoke-virtual { v3 }, Landroid/media/MediaPlayer;->getDuration()I
+    move-result v3
+    invoke-virtual { v2, v3 }, Landroid/widget/SeekBar;->setProgress(I)V
+  :L1
+  .line 66
+    rem-long/2addr v0, v4
+    sub-long/2addr v4, v0
+  .line 67
+    iget-object v0, p0, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder$1;->this$0:Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;
+    invoke-static { v0 }, Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;->access$100(Lcom/luck/picture/lib/adapter/holder/PreviewAudioHolder;)Landroid/os/Handler;
+    move-result-object v0
+    invoke-virtual { v0, p0, v4, v5 }, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    return-void
+.end method

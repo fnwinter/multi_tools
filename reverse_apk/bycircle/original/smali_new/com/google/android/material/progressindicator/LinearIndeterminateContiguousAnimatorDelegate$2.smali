@@ -1,0 +1,81 @@
+.class Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate$2;
+.super Landroid/util/Property;
+.source "LinearIndeterminateContiguousAnimatorDelegate.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+.annotation system Ldalvik/annotation/Signature;
+  value = {
+    "Landroid/util/Property<",
+    "Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;",
+    "Ljava/lang/Float;",
+    ">;"
+  }
+.end annotation
+
+.method constructor <init>(Ljava/lang/Class;Ljava/lang/String;)V
+  .registers 3
+  .line 185
+    invoke-direct { p0, p1, p2 }, Landroid/util/Property;-><init>(Ljava/lang/Class;Ljava/lang/String;)V
+    return-void
+.end method
+
+.method public get(Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;)Ljava/lang/Float;
+  .registers 2
+  .line 188
+    invoke-static { p1 }, Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;->access$300(Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;)F
+    move-result p1
+    invoke-static { p1 }, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    move-result-object p1
+    return-object p1
+.end method
+
+.method public bridge synthetic get(Ljava/lang/Object;)Ljava/lang/Object;
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      4096
+    }
+    names = {
+      null
+    }
+  .end annotation
+  .registers 2
+  .line 185
+    check-cast p1, Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;
+    invoke-virtual { p0, p1 }, Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate$2;->get(Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;)Ljava/lang/Float;
+    move-result-object p1
+    return-object p1
+.end method
+
+.method public set(Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;Ljava/lang/Float;)V
+  .registers 3
+  .line 193
+    invoke-virtual { p2 }, Ljava/lang/Float;->floatValue()F
+    move-result p2
+    invoke-virtual { p1, p2 }, Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;->setAnimationFraction(F)V
+    return-void
+.end method
+
+.method public bridge synthetic set(Ljava/lang/Object;Ljava/lang/Object;)V
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      4096,
+      4096
+    }
+    names = {
+      null,
+      null
+    }
+  .end annotation
+  .registers 3
+  .line 185
+    check-cast p1, Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;
+    check-cast p2, Ljava/lang/Float;
+    invoke-virtual { p0, p1, p2 }, Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate$2;->set(Lcom/google/android/material/progressindicator/LinearIndeterminateContiguousAnimatorDelegate;Ljava/lang/Float;)V
+    return-void
+.end method

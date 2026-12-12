@@ -1,0 +1,22 @@
+.class public final synthetic Lcom/ltwoo/estep/module/device/detail_2501/Detail2501Activity$$ExternalSyntheticLambda3;
+.super Ljava/lang/Object;
+.implements Ljava/lang/Runnable;
+.source "D8$$SyntheticClass"
+
+.field public final synthetic f$0:Lcom/ltwoo/estep/module/device/detail_2501/Detail2501Activity;
+
+.method public synthetic constructor <init>(Lcom/ltwoo/estep/module/device/detail_2501/Detail2501Activity;)V
+  .registers 2
+  .line 0
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    iput-object p1, p0, Lcom/ltwoo/estep/module/device/detail_2501/Detail2501Activity$$ExternalSyntheticLambda3;->f$0:Lcom/ltwoo/estep/module/device/detail_2501/Detail2501Activity;
+    return-void
+.end method
+
+.method public final run()V
+  .registers 2
+  .line 0
+    iget-object v0, p0, Lcom/ltwoo/estep/module/device/detail_2501/Detail2501Activity$$ExternalSyntheticLambda3;->f$0:Lcom/ltwoo/estep/module/device/detail_2501/Detail2501Activity;
+    invoke-static { v0 }, Lcom/ltwoo/estep/module/device/detail_2501/Detail2501Activity;->$r8$lambda$ku_2Q2h4Qp9oLj2z3nBBrYV6r_Y(Lcom/ltwoo/estep/module/device/detail_2501/Detail2501Activity;)V
+    return-void
+.end method

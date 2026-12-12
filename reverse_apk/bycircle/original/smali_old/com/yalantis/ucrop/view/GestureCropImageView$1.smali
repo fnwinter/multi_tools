@@ -1,0 +1,11 @@
+.class synthetic Lcom/yalantis/ucrop/view/GestureCropImageView$1;
+.super Ljava/lang/Object;
+.source "GestureCropImageView.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/yalantis/ucrop/view/GestureCropImageView;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 4104
+  name = null
+.end annotation

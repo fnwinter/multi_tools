@@ -1,0 +1,69 @@
+.class Lcom/liulishuo/okdownload/DownloadContext$QueueAttachListener;
+.super Lcom/liulishuo/okdownload/core/listener/DownloadListener2;
+.source "DownloadContext.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/liulishuo/okdownload/DownloadContext;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 8
+  name = "QueueAttachListener"
+.end annotation
+
+.field private final contextListener:Lcom/liulishuo/okdownload/DownloadContextListener;
+
+.field private final hostContext:Lcom/liulishuo/okdownload/DownloadContext;
+
+.field private final remainCount:Ljava/util/concurrent/atomic/AtomicInteger;
+
+.method constructor <init>(Lcom/liulishuo/okdownload/DownloadContext;Lcom/liulishuo/okdownload/DownloadContextListener;I)V
+  .registers 5
+  .line 409
+    invoke-direct { p0 }, Lcom/liulishuo/okdownload/core/listener/DownloadListener2;-><init>()V
+  .line 410
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
+    invoke-direct { v0, p3 }, Ljava/util/concurrent/atomic/AtomicInteger;-><init>(I)V
+    iput-object v0, p0, Lcom/liulishuo/okdownload/DownloadContext$QueueAttachListener;->remainCount:Ljava/util/concurrent/atomic/AtomicInteger;
+  .line 411
+    iput-object p2, p0, Lcom/liulishuo/okdownload/DownloadContext$QueueAttachListener;->contextListener:Lcom/liulishuo/okdownload/DownloadContextListener;
+  .line 412
+    iput-object p1, p0, Lcom/liulishuo/okdownload/DownloadContext$QueueAttachListener;->hostContext:Lcom/liulishuo/okdownload/DownloadContext;
+    return-void
+.end method
+
+.method public taskEnd(Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/cause/EndCause;Ljava/lang/Exception;)V
+  .registers 11
+  .line 421
+    iget-object v0, p0, Lcom/liulishuo/okdownload/DownloadContext$QueueAttachListener;->remainCount:Ljava/util/concurrent/atomic/AtomicInteger;
+    invoke-virtual { v0 }, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
+    move-result v6
+  .line 422
+    iget-object v1, p0, Lcom/liulishuo/okdownload/DownloadContext$QueueAttachListener;->contextListener:Lcom/liulishuo/okdownload/DownloadContextListener;
+    iget-object v2, p0, Lcom/liulishuo/okdownload/DownloadContext$QueueAttachListener;->hostContext:Lcom/liulishuo/okdownload/DownloadContext;
+    move-object v3, p1
+    move-object v4, p2
+    move-object v5, p3
+    invoke-interface/range { v1 .. v6 }, Lcom/liulishuo/okdownload/DownloadContextListener;->taskEnd(Lcom/liulishuo/okdownload/DownloadContext;Lcom/liulishuo/okdownload/DownloadTask;Lcom/liulishuo/okdownload/core/cause/EndCause;Ljava/lang/Exception;I)V
+    if-gtz v6, :L0
+  .line 424
+    iget-object p1, p0, Lcom/liulishuo/okdownload/DownloadContext$QueueAttachListener;->contextListener:Lcom/liulishuo/okdownload/DownloadContextListener;
+    iget-object p2, p0, Lcom/liulishuo/okdownload/DownloadContext$QueueAttachListener;->hostContext:Lcom/liulishuo/okdownload/DownloadContext;
+    invoke-interface { p1, p2 }, Lcom/liulishuo/okdownload/DownloadContextListener;->queueEnd(Lcom/liulishuo/okdownload/DownloadContext;)V
+  .line 426
+    new-instance p1, Ljava/lang/StringBuilder;
+    const-string p2, "taskEnd and remainCount "
+    invoke-direct { p1, p2 }, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual { p1, v6 }, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object p1
+    invoke-virtual { p1 }, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object p1
+    const-string p2, "DownloadContext"
+    invoke-static { p2, p1 }, Lcom/liulishuo/okdownload/core/Util;->d(Ljava/lang/String;Ljava/lang/String;)V
+  :L0
+    return-void
+.end method
+
+.method public taskStart(Lcom/liulishuo/okdownload/DownloadTask;)V
+  .registers 2
+    return-void
+.end method

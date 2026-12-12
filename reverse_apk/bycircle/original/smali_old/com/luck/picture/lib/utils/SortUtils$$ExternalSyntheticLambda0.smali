@@ -1,0 +1,21 @@
+.class public final synthetic Lcom/luck/picture/lib/utils/SortUtils$$ExternalSyntheticLambda0;
+.super Ljava/lang/Object;
+.implements Ljava/util/Comparator;
+.source "D8$$SyntheticClass"
+
+.method public synthetic constructor <init>()V
+  .registers 1
+  .line 0
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public final compare(Ljava/lang/Object;Ljava/lang/Object;)I
+  .registers 3
+  .line 0
+    check-cast p1, Lcom/luck/picture/lib/entity/LocalMedia;
+    check-cast p2, Lcom/luck/picture/lib/entity/LocalMedia;
+    invoke-static { p1, p2 }, Lcom/luck/picture/lib/utils/SortUtils;->lambda$sortLocalMediaAddedTime$1(Lcom/luck/picture/lib/entity/LocalMedia;Lcom/luck/picture/lib/entity/LocalMedia;)I
+    move-result p1
+    return p1
+.end method

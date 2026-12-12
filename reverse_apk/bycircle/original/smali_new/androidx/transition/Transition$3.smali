@@ -1,0 +1,31 @@
+.class Landroidx/transition/Transition$3;
+.super Landroid/animation/AnimatorListenerAdapter;
+.source "Transition.java"
+
+.annotation system Ldalvik/annotation/EnclosingMethod;
+  value = Landroidx/transition/Transition;->animate(Landroid/animation/Animator;)V
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.field final synthetic this$0:Landroidx/transition/Transition;
+
+.method constructor <init>(Landroidx/transition/Transition;)V
+  .registers 2
+  .line 2029
+    iput-object p1, p0, Landroidx/transition/Transition$3;->this$0:Landroidx/transition/Transition;
+    invoke-direct { p0 }, Landroid/animation/AnimatorListenerAdapter;-><init>()V
+    return-void
+.end method
+
+.method public onAnimationEnd(Landroid/animation/Animator;)V
+  .registers 3
+  .line 2032
+    iget-object v0, p0, Landroidx/transition/Transition$3;->this$0:Landroidx/transition/Transition;
+    invoke-virtual { v0 }, Landroidx/transition/Transition;->end()V
+  .line 2033
+    invoke-virtual { p1, p0 }, Landroid/animation/Animator;->removeListener(Landroid/animation/Animator$AnimatorListener;)V
+    return-void
+.end method

@@ -1,0 +1,44 @@
+.class Lcom/google/android/material/timepicker/TimePickerTextInputPresenter$3;
+.super Ljava/lang/Object;
+.implements Landroid/view/View$OnClickListener;
+.source "TimePickerTextInputPresenter.java"
+
+.annotation system Ldalvik/annotation/EnclosingMethod;
+  value = Lcom/google/android/material/timepicker/TimePickerTextInputPresenter;-><init>(Landroid/widget/LinearLayout;Lcom/google/android/material/timepicker/TimeModel;)V
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.field final synthetic this$0:Lcom/google/android/material/timepicker/TimePickerTextInputPresenter;
+
+.method constructor <init>(Lcom/google/android/material/timepicker/TimePickerTextInputPresenter;)V
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      32784
+    }
+    names = {
+      null
+    }
+  .end annotation
+  .registers 2
+  .line 112
+    iput-object p1, p0, Lcom/google/android/material/timepicker/TimePickerTextInputPresenter$3;->this$0:Lcom/google/android/material/timepicker/TimePickerTextInputPresenter;
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public onClick(Landroid/view/View;)V
+  .registers 4
+  .line 115
+    iget-object v0, p0, Lcom/google/android/material/timepicker/TimePickerTextInputPresenter$3;->this$0:Lcom/google/android/material/timepicker/TimePickerTextInputPresenter;
+    sget v1, Lcom/google/android/material/R$id;->selection_type:I
+    invoke-virtual { p1, v1 }, Landroid/view/View;->getTag(I)Ljava/lang/Object;
+    move-result-object p1
+    check-cast p1, Ljava/lang/Integer;
+    invoke-virtual { p1 }, Ljava/lang/Integer;->intValue()I
+    move-result p1
+    invoke-virtual { v0, p1 }, Lcom/google/android/material/timepicker/TimePickerTextInputPresenter;->onSelectionChanged(I)V
+    return-void
+.end method

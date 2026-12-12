@@ -1,0 +1,71 @@
+package com.ltwoo.estep.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.viewbinding.ViewBinding;
+import androidx.viewbinding.ViewBindings;
+import com.ltwoo.estep.R;
+
+public final class DialogTermMsgBinding implements ViewBinding {
+  private final LinearLayout rootView;
+  
+  public final TextView tvAgree;
+  
+  public final TextView tvRefuse;
+  
+  public final TextView tvTerm1;
+  
+  public final TextView tvTerm2;
+  
+  private DialogTermMsgBinding(LinearLayout paramLinearLayout, TextView paramTextView1, TextView paramTextView2, TextView paramTextView3, TextView paramTextView4) {
+    this.rootView = paramLinearLayout;
+    this.tvAgree = paramTextView1;
+    this.tvRefuse = paramTextView2;
+    this.tvTerm1 = paramTextView3;
+    this.tvTerm2 = paramTextView4;
+  }
+  
+  public static DialogTermMsgBinding bind(View paramView) {
+    int i = R.id.tv_agree;
+    TextView textView = (TextView)ViewBindings.findChildViewById(paramView, i);
+    if (textView != null) {
+      i = R.id.tv_refuse;
+      TextView textView1 = (TextView)ViewBindings.findChildViewById(paramView, i);
+      if (textView1 != null) {
+        i = R.id.tv_term_1;
+        TextView textView2 = (TextView)ViewBindings.findChildViewById(paramView, i);
+        if (textView2 != null) {
+          i = R.id.tv_term_2;
+          TextView textView3 = (TextView)ViewBindings.findChildViewById(paramView, i);
+          if (textView3 != null)
+            return new DialogTermMsgBinding((LinearLayout)paramView, textView, textView1, textView2, textView3); 
+        } 
+      } 
+    } 
+    throw new NullPointerException("Missing required view with ID: ".concat(paramView.getResources().getResourceName(i)));
+  }
+  
+  public static DialogTermMsgBinding inflate(LayoutInflater paramLayoutInflater) {
+    return inflate(paramLayoutInflater, null, false);
+  }
+  
+  public static DialogTermMsgBinding inflate(LayoutInflater paramLayoutInflater, ViewGroup paramViewGroup, boolean paramBoolean) {
+    View view = paramLayoutInflater.inflate(R.layout.dialog_term_msg, paramViewGroup, false);
+    if (paramBoolean)
+      paramViewGroup.addView(view); 
+    return bind(view);
+  }
+  
+  public LinearLayout getRoot() {
+    return this.rootView;
+  }
+}
+
+
+/* Location:              C:\Users\fnwin\Desktop\dev\bycircle\original\classes3-dex2jar.jar!\com\ltwoo\estep\databinding\DialogTermMsgBinding.class
+ * Java compiler version: 8 (52.0)
+ * JD-Core Version:       1.1.3
+ */

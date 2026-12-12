@@ -1,0 +1,308 @@
+.class public Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;
+.super Lcom/google/android/material/motion/MaterialBackAnimationHelper;
+.source "MaterialBottomContainerBackHelper.java"
+
+.annotation system Ldalvik/annotation/Signature;
+  value = {
+    "Lcom/google/android/material/motion/MaterialBackAnimationHelper<",
+    "Landroid/view/View;",
+    ">;"
+  }
+.end annotation
+
+.field private final maxScaleXDistance:F
+
+.field private final maxScaleYDistance:F
+
+.method public constructor <init>(Landroid/view/View;)V
+  .registers 3
+  .line 51
+    invoke-direct { p0, p1 }, Lcom/google/android/material/motion/MaterialBackAnimationHelper;-><init>(Landroid/view/View;)V
+  .line 53
+    invoke-virtual { p1 }, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+    move-result-object p1
+  .line 54
+    sget v0, Lcom/google/android/material/R$dimen;->m3_back_progress_bottom_container_max_scale_x_distance:I
+  .line 55
+    invoke-virtual { p1, v0 }, Landroid/content/res/Resources;->getDimension(I)F
+    move-result v0
+    iput v0, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->maxScaleXDistance:F
+  .line 56
+    sget v0, Lcom/google/android/material/R$dimen;->m3_back_progress_bottom_container_max_scale_y_distance:I
+  .line 57
+    invoke-virtual { p1, v0 }, Landroid/content/res/Resources;->getDimension(I)F
+    move-result p1
+    iput p1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->maxScaleYDistance:F
+    return-void
+.end method
+
+.method private createResetScaleAnimator()Landroid/animation/Animator;
+  .registers 11
+  .line 151
+    new-instance v0, Landroid/animation/AnimatorSet;
+    invoke-direct { v0 }, Landroid/animation/AnimatorSet;-><init>()V
+    const/4 v1, 2
+  .line 152
+    new-array v1, v1, [Landroid/animation/Animator;
+    iget-object v2, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    sget-object v3, Landroid/view/View;->SCALE_X:Landroid/util/Property;
+    const/4 v4, 1
+    new-array v5, v4, [F
+    const/4 v6, 0
+    const/high16 v7, 16256
+    aput v7, v5, v6
+  .line 153
+    invoke-static { v2, v3, v5 }, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
+    move-result-object v2
+    aput-object v2, v1, v6
+    iget-object v2, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    sget-object v3, Landroid/view/View;->SCALE_Y:Landroid/util/Property;
+    new-array v5, v4, [F
+    aput v7, v5, v6
+  .line 154
+    invoke-static { v2, v3, v5 }, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
+    move-result-object v2
+    aput-object v2, v1, v4
+  .line 152
+    invoke-virtual { v0, v1 }, Landroid/animation/AnimatorSet;->playTogether([Landroid/animation/Animator;)V
+  .line 155
+    iget-object v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    instance-of v1, v1, Landroid/view/ViewGroup;
+    if-eqz v1, :L1
+  .line 156
+    iget-object v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    check-cast v1, Landroid/view/ViewGroup;
+    move v2, v6
+  :L0
+  .line 157
+    invoke-virtual { v1 }, Landroid/view/ViewGroup;->getChildCount()I
+    move-result v3
+    if-ge v2, v3, :L1
+  .line 158
+    invoke-virtual { v1, v2 }, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    move-result-object v3
+  .line 159
+    new-array v5, v4, [Landroid/animation/Animator;
+    sget-object v8, Landroid/view/View;->SCALE_Y:Landroid/util/Property;
+    new-array v9, v4, [F
+    aput v7, v9, v6
+    invoke-static { v3, v8, v9 }, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
+    move-result-object v3
+    aput-object v3, v5, v6
+    invoke-virtual { v0, v5 }, Landroid/animation/AnimatorSet;->playTogether([Landroid/animation/Animator;)V
+    add-int/lit8 v2, v2, 1
+    goto :L0
+  :L1
+  .line 162
+    new-instance v1, Landroidx/interpolator/view/animation/FastOutSlowInInterpolator;
+    invoke-direct { v1 }, Landroidx/interpolator/view/animation/FastOutSlowInInterpolator;-><init>()V
+    invoke-virtual { v0, v1 }, Landroid/animation/AnimatorSet;->setInterpolator(Landroid/animation/TimeInterpolator;)V
+    return-object v0
+.end method
+
+.method public cancelBackProgress()V
+  .registers 4
+  .line 141
+    invoke-super { p0 }, Lcom/google/android/material/motion/MaterialBackAnimationHelper;->onCancelBackProgress()Landroidx/activity/BackEventCompat;
+    move-result-object v0
+    if-nez v0, :L0
+    return-void
+  :L0
+  .line 145
+    invoke-direct { p0 }, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->createResetScaleAnimator()Landroid/animation/Animator;
+    move-result-object v0
+  .line 146
+    iget v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->cancelDuration:I
+    int-to-long v1, v1
+    invoke-virtual { v0, v1, v2 }, Landroid/animation/Animator;->setDuration(J)Landroid/animation/Animator;
+  .line 147
+    invoke-virtual { v0 }, Landroid/animation/Animator;->start()V
+    return-void
+.end method
+
+.method public finishBackProgressNotPersistent(Landroidx/activity/BackEventCompat;Landroid/animation/Animator$AnimatorListener;)V
+  .registers 8
+  .line 121
+    iget-object v0, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    invoke-virtual { v0 }, Landroid/view/View;->getHeight()I
+    move-result v0
+    int-to-float v0, v0
+    iget-object v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    invoke-virtual { v1 }, Landroid/view/View;->getScaleY()F
+    move-result v1
+    mul-float/2addr v0, v1
+  .line 122
+    iget-object v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    sget-object v2, Landroid/view/View;->TRANSLATION_Y:Landroid/util/Property;
+    const/4 v3, 1
+    new-array v3, v3, [F
+    const/4 v4, 0
+    aput v0, v3, v4
+    invoke-static { v1, v2, v3 }, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
+    move-result-object v0
+  .line 123
+    new-instance v1, Landroidx/interpolator/view/animation/FastOutSlowInInterpolator;
+    invoke-direct { v1 }, Landroidx/interpolator/view/animation/FastOutSlowInInterpolator;-><init>()V
+    invoke-virtual { v0, v1 }, Landroid/animation/ObjectAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
+  .line 124
+    iget v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->hideDurationMax:I
+    iget v2, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->hideDurationMin:I
+  .line 125
+    invoke-virtual { p1 }, Landroidx/activity/BackEventCompat;->getProgress()F
+    move-result p1
+    invoke-static { v1, v2, p1 }, Lcom/google/android/material/animation/AnimationUtils;->lerp(IIF)I
+    move-result p1
+    int-to-long v1, p1
+  .line 124
+    invoke-virtual { v0, v1, v2 }, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
+  .line 126
+    new-instance p1, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper$1;
+    invoke-direct { p1, p0 }, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper$1;-><init>(Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;)V
+    invoke-virtual { v0, p1 }, Landroid/animation/ObjectAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+    if-eqz p2, :L0
+  .line 135
+    invoke-virtual { v0, p2 }, Landroid/animation/ObjectAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+  :L0
+  .line 137
+    invoke-virtual { v0 }, Landroid/animation/ObjectAnimator;->start()V
+    return-void
+.end method
+
+.method public finishBackProgressPersistent(Landroidx/activity/BackEventCompat;Landroid/animation/Animator$AnimatorListener;)V
+  .registers 6
+  .line 110
+    invoke-direct { p0 }, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->createResetScaleAnimator()Landroid/animation/Animator;
+    move-result-object v0
+  .line 111
+    iget v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->hideDurationMax:I
+    iget v2, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->hideDurationMin:I
+  .line 112
+    invoke-virtual { p1 }, Landroidx/activity/BackEventCompat;->getProgress()F
+    move-result p1
+    invoke-static { v1, v2, p1 }, Lcom/google/android/material/animation/AnimationUtils;->lerp(IIF)I
+    move-result p1
+    int-to-long v1, p1
+  .line 111
+    invoke-virtual { v0, v1, v2 }, Landroid/animation/Animator;->setDuration(J)Landroid/animation/Animator;
+    if-eqz p2, :L0
+  .line 114
+    invoke-virtual { v0, p2 }, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+  :L0
+  .line 116
+    invoke-virtual { v0 }, Landroid/animation/Animator;->start()V
+    return-void
+.end method
+
+.method public startBackProgress(Landroidx/activity/BackEventCompat;)V
+  .registers 2
+  .line 61
+    invoke-super { p0, p1 }, Lcom/google/android/material/motion/MaterialBackAnimationHelper;->onStartBackProgress(Landroidx/activity/BackEventCompat;)V
+    return-void
+.end method
+
+.method public updateBackProgress(F)V
+  .registers 9
+  .line 74
+    invoke-virtual { p0, p1 }, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->interpolateProgress(F)F
+    move-result p1
+  .line 76
+    iget-object v0, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    invoke-virtual { v0 }, Landroid/view/View;->getWidth()I
+    move-result v0
+    int-to-float v0, v0
+  .line 77
+    iget-object v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    invoke-virtual { v1 }, Landroid/view/View;->getHeight()I
+    move-result v1
+    int-to-float v1, v1
+    const/4 v2, 0
+    cmpg-float v3, v0, v2
+    if-lez v3, :L5
+    cmpg-float v3, v1, v2
+    if-gtz v3, :L0
+    goto :L5
+  :L0
+  .line 82
+    iget v3, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->maxScaleXDistance:F
+    div-float/2addr v3, v0
+  .line 83
+    iget v0, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->maxScaleYDistance:F
+    div-float/2addr v0, v1
+  .line 84
+    invoke-static { v2, v3, p1 }, Lcom/google/android/material/animation/AnimationUtils;->lerp(FFF)F
+    move-result v3
+  .line 85
+    invoke-static { v2, v0, p1 }, Lcom/google/android/material/animation/AnimationUtils;->lerp(FFF)F
+    move-result p1
+    const/high16 v0, 16256
+    sub-float v3, v0, v3
+    sub-float p1, v0, p1
+  .line 89
+    invoke-static { v3 }, Ljava/lang/Float;->isNaN(F)Z
+    move-result v4
+    if-nez v4, :L5
+    invoke-static { p1 }, Ljava/lang/Float;->isNaN(F)Z
+    move-result v4
+    if-eqz v4, :L1
+    goto :L5
+  :L1
+  .line 93
+    iget-object v4, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    invoke-virtual { v4, v3 }, Landroid/view/View;->setScaleX(F)V
+  .line 94
+    iget-object v4, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    invoke-virtual { v4, v1 }, Landroid/view/View;->setPivotY(F)V
+  .line 95
+    iget-object v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    invoke-virtual { v1, p1 }, Landroid/view/View;->setScaleY(F)V
+  .line 97
+    iget-object v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    instance-of v1, v1, Landroid/view/ViewGroup;
+    if-eqz v1, :L5
+  .line 98
+    iget-object v1, p0, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->view:Landroid/view/View;
+    check-cast v1, Landroid/view/ViewGroup;
+    const/4 v4, 0
+  :L2
+  .line 99
+    invoke-virtual { v1 }, Landroid/view/ViewGroup;->getChildCount()I
+    move-result v5
+    if-ge v4, v5, :L5
+  .line 100
+    invoke-virtual { v1, v4 }, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    move-result-object v5
+  .line 102
+    invoke-virtual { v5 }, Landroid/view/View;->getTop()I
+    move-result v6
+    neg-int v6, v6
+    int-to-float v6, v6
+    invoke-virtual { v5, v6 }, Landroid/view/View;->setPivotY(F)V
+    cmpl-float v6, p1, v2
+    if-eqz v6, :L3
+    div-float v6, v3, p1
+    goto :L4
+  :L3
+    move v6, v0
+  :L4
+  .line 103
+    invoke-virtual { v5, v6 }, Landroid/view/View;->setScaleY(F)V
+    add-int/lit8 v4, v4, 1
+    goto :L2
+  :L5
+    return-void
+.end method
+
+.method public updateBackProgress(Landroidx/activity/BackEventCompat;)V
+  .registers 3
+  .line 65
+    invoke-super { p0, p1 }, Lcom/google/android/material/motion/MaterialBackAnimationHelper;->onUpdateBackProgress(Landroidx/activity/BackEventCompat;)Landroidx/activity/BackEventCompat;
+    move-result-object v0
+    if-nez v0, :L0
+    return-void
+  :L0
+  .line 69
+    invoke-virtual { p1 }, Landroidx/activity/BackEventCompat;->getProgress()F
+    move-result p1
+    invoke-virtual { p0, p1 }, Lcom/google/android/material/motion/MaterialBottomContainerBackHelper;->updateBackProgress(F)V
+    return-void
+.end method

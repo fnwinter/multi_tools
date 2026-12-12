@@ -1,0 +1,110 @@
+.class public final Lcom/google/zxing/qrcode/detector/FinderPattern;
+.super Lcom/google/zxing/ResultPoint;
+.source "FinderPattern.java"
+
+.field private final count:I
+
+.field private final estimatedModuleSize:F
+
+.method constructor <init>(FFF)V
+  .registers 5
+    const/4 v0, 1
+  .line 34
+    invoke-direct { p0, p1, p2, p3, v0 }, Lcom/google/zxing/qrcode/detector/FinderPattern;-><init>(FFFI)V
+    return-void
+.end method
+
+.method private constructor <init>(FFFI)V
+  .registers 5
+  .line 38
+    invoke-direct { p0, p1, p2 }, Lcom/google/zxing/ResultPoint;-><init>(FF)V
+  .line 39
+    iput p3, p0, Lcom/google/zxing/qrcode/detector/FinderPattern;->estimatedModuleSize:F
+  .line 40
+    iput p4, p0, Lcom/google/zxing/qrcode/detector/FinderPattern;->count:I
+    return-void
+.end method
+
+.method aboutEquals(FFF)Z
+  .registers 5
+  .line 56
+    invoke-virtual { p0 }, Lcom/google/zxing/qrcode/detector/FinderPattern;->getY()F
+    move-result v0
+    sub-float/2addr p2, v0
+    invoke-static { p2 }, Ljava/lang/Math;->abs(F)F
+    move-result p2
+    cmpg-float p2, p2, p1
+    const/4 v0, 0
+    if-gtz p2, :L1
+    invoke-virtual { p0 }, Lcom/google/zxing/qrcode/detector/FinderPattern;->getX()F
+    move-result p2
+    sub-float/2addr p3, p2
+    invoke-static { p3 }, Ljava/lang/Math;->abs(F)F
+    move-result p2
+    cmpg-float p2, p2, p1
+    if-gtz p2, :L1
+  .line 57
+    iget p2, p0, Lcom/google/zxing/qrcode/detector/FinderPattern;->estimatedModuleSize:F
+    sub-float/2addr p1, p2
+    invoke-static { p1 }, Ljava/lang/Math;->abs(F)F
+    move-result p1
+    const/high16 p2, 16256
+    cmpg-float p2, p1, p2
+    if-lez p2, :L0
+  .line 58
+    iget p2, p0, Lcom/google/zxing/qrcode/detector/FinderPattern;->estimatedModuleSize:F
+    cmpg-float p1, p1, p2
+    if-gtz p1, :L1
+  :L0
+    const/4 v0, 1
+  :L1
+    return v0
+.end method
+
+.method combineEstimate(FFF)Lcom/google/zxing/qrcode/detector/FinderPattern;
+  .registers 8
+  .line 69
+    iget v0, p0, Lcom/google/zxing/qrcode/detector/FinderPattern;->count:I
+    add-int/lit8 v1, v0, 1
+    int-to-float v0, v0
+  .line 70
+    invoke-virtual { p0 }, Lcom/google/zxing/qrcode/detector/FinderPattern;->getX()F
+    move-result v2
+    mul-float/2addr v0, v2
+    add-float/2addr v0, p2
+    int-to-float p2, v1
+    div-float/2addr v0, p2
+  .line 71
+    iget v2, p0, Lcom/google/zxing/qrcode/detector/FinderPattern;->count:I
+    int-to-float v2, v2
+    invoke-virtual { p0 }, Lcom/google/zxing/qrcode/detector/FinderPattern;->getY()F
+    move-result v3
+    mul-float/2addr v2, v3
+    add-float/2addr v2, p1
+    div-float/2addr v2, p2
+  .line 72
+    iget p1, p0, Lcom/google/zxing/qrcode/detector/FinderPattern;->count:I
+    int-to-float p1, p1
+    iget v3, p0, Lcom/google/zxing/qrcode/detector/FinderPattern;->estimatedModuleSize:F
+    mul-float/2addr p1, v3
+    add-float/2addr p1, p3
+    div-float/2addr p1, p2
+  .line 73
+    new-instance p2, Lcom/google/zxing/qrcode/detector/FinderPattern;
+    invoke-direct { p2, v0, v2, p1, v1 }, Lcom/google/zxing/qrcode/detector/FinderPattern;-><init>(FFFI)V
+    return-object p2
+.end method
+
+.method public getCount()I
+  .registers 2
+  .line 48
+    iget v0, p0, Lcom/google/zxing/qrcode/detector/FinderPattern;->count:I
+    return v0
+.end method
+
+.method public getEstimatedModuleSize()F
+  .registers 2
+  .line 44
+    iget v0, p0, Lcom/google/zxing/qrcode/detector/FinderPattern;->estimatedModuleSize:F
+    return v0
+.end method

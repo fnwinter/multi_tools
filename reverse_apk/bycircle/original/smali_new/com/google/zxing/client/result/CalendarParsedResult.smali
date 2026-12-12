@@ -1,0 +1,470 @@
+.class public final Lcom/google/zxing/client/result/CalendarParsedResult;
+.super Lcom/google/zxing/client/result/ParsedResult;
+.source "CalendarParsedResult.java"
+
+.field private final static DATE_TIME:Ljava/util/regex/Pattern;
+
+.field private final static RFC2445_DURATION:Ljava/util/regex/Pattern;
+
+.field private final static RFC2445_DURATION_FIELD_UNITS:[J
+
+.field private final attendees:[Ljava/lang/String;
+
+.field private final description:Ljava/lang/String;
+
+.field private final end:J
+
+.field private final endAllDay:Z
+
+.field private final latitude:D
+
+.field private final location:Ljava/lang/String;
+
+.field private final longitude:D
+
+.field private final organizer:Ljava/lang/String;
+
+.field private final start:J
+
+.field private final startAllDay:Z
+
+.field private final summary:Ljava/lang/String;
+
+.method static constructor <clinit>()V
+  .registers 1
+  .line 38
+    const-string v0, "P(?:(\\d+)W)?(?:(\\d+)D)?(?:T(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+)S)?)?"
+  .line 39
+    invoke-static { v0 }, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    move-result-object v0
+    sput-object v0, Lcom/google/zxing/client/result/CalendarParsedResult;->RFC2445_DURATION:Ljava/util/regex/Pattern;
+    const/4 v0, 5
+  .line 40
+    new-array v0, v0, [J
+    fill-array-data v0, :L0
+    sput-object v0, Lcom/google/zxing/client/result/CalendarParsedResult;->RFC2445_DURATION_FIELD_UNITS:[J
+  .line 48
+    const-string v0, "[0-9]{8}(T[0-9]{6}Z?)?"
+    invoke-static { v0 }, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    move-result-object v0
+    sput-object v0, Lcom/google/zxing/client/result/CalendarParsedResult;->DATE_TIME:Ljava/util/regex/Pattern;
+    return-void
+  :L0
+  .array-data 8
+    0t -124t 12t 36t 0t 0t 0t 0t
+    0t 92t 38t 5t 0t 0t 0t 0t
+    -128t -18t 54t 0t 0t 0t 0t 0t
+    96t -22t 0t 0t 0t 0t 0t 0t
+    -24t 3t 0t 0t 0t 0t 0t 0t
+  .end array-data
+.end method
+
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;DD)V
+  .catch Ljava/text/ParseException; { :L0 .. :L1 } :L11
+  .catch Ljava/text/ParseException; { :L4 .. :L5 } :L10
+  .registers 19
+  .line 72
+    sget-object v0, Lcom/google/zxing/client/result/ParsedResultType;->CALENDAR:Lcom/google/zxing/client/result/ParsedResultType;
+    invoke-direct { p0, v0 }, Lcom/google/zxing/client/result/ParsedResult;-><init>(Lcom/google/zxing/client/result/ParsedResultType;)V
+  .line 73
+    iput-object p1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->summary:Ljava/lang/String;
+  :L0
+  .line 76
+    invoke-static { p2 }, Lcom/google/zxing/client/result/CalendarParsedResult;->parseDate(Ljava/lang/String;)J
+    move-result-wide v0
+    iput-wide v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->start:J
+  :L1
+    if-nez p3, :L4
+  .line 82
+    invoke-static { p4 }, Lcom/google/zxing/client/result/CalendarParsedResult;->parseDurationMS(Ljava/lang/CharSequence;)J
+    move-result-wide v2
+    const-wide/16 v4, 0
+    cmp-long p1, v2, v4
+    if-gez p1, :L2
+    const-wide/16 v0, -1
+    goto :L3
+  :L2
+    add-long/2addr v0, v2
+  :L3
+  .line 83
+    iput-wide v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->end:J
+    goto :L5
+  :L4
+  .line 86
+    invoke-static { p3 }, Lcom/google/zxing/client/result/CalendarParsedResult;->parseDate(Ljava/lang/String;)J
+    move-result-wide v0
+    iput-wide v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->end:J
+  :L5
+  .line 92
+    invoke-virtual { p2 }, Ljava/lang/String;->length()I
+    move-result p1
+    const/4 p2, 1
+    const/4 p4, 0
+    const/16 v0, 8
+    if-ne p1, v0, :L6
+    move p1, p2
+    goto :L7
+  :L6
+    move p1, p4
+  :L7
+    iput-boolean p1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->startAllDay:Z
+    if-eqz p3, :L8
+  .line 93
+    invoke-virtual { p3 }, Ljava/lang/String;->length()I
+    move-result p1
+    if-ne p1, v0, :L8
+    goto :L9
+  :L8
+    move p2, p4
+  :L9
+    iput-boolean p2, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->endAllDay:Z
+  .line 95
+    iput-object p5, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->location:Ljava/lang/String;
+  .line 96
+    iput-object p6, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->organizer:Ljava/lang/String;
+  .line 97
+    iput-object p7, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->attendees:[Ljava/lang/String;
+  .line 98
+    iput-object p8, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->description:Ljava/lang/String;
+    move-wide p1, p9
+  .line 99
+    iput-wide p1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->latitude:D
+    move-wide/from16 p1, p11
+  .line 100
+    iput-wide p1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->longitude:D
+    return-void
+  :L10
+    move-exception v0
+    move-object p1, v0
+  .line 88
+    new-instance p2, Ljava/lang/IllegalArgumentException;
+    invoke-virtual { p1 }, Ljava/text/ParseException;->toString()Ljava/lang/String;
+    move-result-object p1
+    invoke-direct { p2, p1 }, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    throw p2
+  :L11
+    move-exception v0
+    move-object p1, v0
+  .line 78
+    new-instance p2, Ljava/lang/IllegalArgumentException;
+    invoke-virtual { p1 }, Ljava/text/ParseException;->toString()Ljava/lang/String;
+    move-result-object p1
+    invoke-direct { p2, p1 }, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    throw p2
+.end method
+
+.method private static format(ZJ)Ljava/lang/String;
+  .registers 5
+    const-wide/16 v0, 0
+    cmp-long v0, p1, v0
+    if-gez v0, :L0
+    const/4 p0, 0
+    return-object p0
+  :L0
+    const/4 v0, 2
+    if-eqz p0, :L1
+  .line 231
+    invoke-static { v0 }, Ljava/text/DateFormat;->getDateInstance(I)Ljava/text/DateFormat;
+    move-result-object p0
+    goto :L2
+  :L1
+  .line 232
+    invoke-static { v0, v0 }, Ljava/text/DateFormat;->getDateTimeInstance(II)Ljava/text/DateFormat;
+    move-result-object p0
+  :L2
+  .line 233
+    invoke-static { p1, p2 }, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    move-result-object p1
+    invoke-virtual { p0, p1 }, Ljava/text/DateFormat;->format(Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object p0
+    return-object p0
+.end method
+
+.method private static parseDate(Ljava/lang/String;)J
+  .annotation system Ldalvik/annotation/Throws;
+    value = {
+      Ljava/text/ParseException;
+    }
+  .end annotation
+  .registers 6
+  .line 200
+    sget-object v0, Lcom/google/zxing/client/result/CalendarParsedResult;->DATE_TIME:Ljava/util/regex/Pattern;
+    invoke-virtual { v0, p0 }, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    move-result-object v0
+    invoke-virtual { v0 }, Ljava/util/regex/Matcher;->matches()Z
+    move-result v0
+    const/4 v1, 0
+    if-eqz v0, :L2
+  .line 203
+    invoke-virtual { p0 }, Ljava/lang/String;->length()I
+    move-result v0
+    const/16 v2, 8
+    if-ne v0, v2, :L0
+  .line 205
+    new-instance v0, Ljava/text/SimpleDateFormat;
+    const-string/jumbo v1, "yyyyMMdd"
+    sget-object v2, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
+    invoke-direct { v0, v1, v2 }, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+  .line 209
+    const-string v1, "GMT"
+    invoke-static { v1 }, Ljava/util/TimeZone;->getTimeZone(Ljava/lang/String;)Ljava/util/TimeZone;
+    move-result-object v1
+    invoke-virtual { v0, v1 }, Ljava/text/DateFormat;->setTimeZone(Ljava/util/TimeZone;)V
+  .line 210
+    invoke-virtual { v0, p0 }, Ljava/text/DateFormat;->parse(Ljava/lang/String;)Ljava/util/Date;
+    move-result-object p0
+    invoke-virtual { p0 }, Ljava/util/Date;->getTime()J
+    move-result-wide v0
+    return-wide v0
+  :L0
+  .line 213
+    invoke-virtual { p0 }, Ljava/lang/String;->length()I
+    move-result v0
+    const/16 v2, 16
+    if-ne v0, v2, :L1
+    const/16 v0, 15
+    invoke-virtual { p0, v0 }, Ljava/lang/String;->charAt(I)C
+    move-result v3
+    const/16 v4, 90
+    if-ne v3, v4, :L1
+  .line 214
+    invoke-virtual { p0, v1, v0 }, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object p0
+    invoke-static { p0 }, Lcom/google/zxing/client/result/CalendarParsedResult;->parseDateTimeString(Ljava/lang/String;)J
+    move-result-wide v3
+  .line 215
+    new-instance p0, Ljava/util/GregorianCalendar;
+    invoke-direct { p0 }, Ljava/util/GregorianCalendar;-><init>()V
+  .line 217
+    invoke-virtual { p0, v0 }, Ljava/util/Calendar;->get(I)I
+    move-result v0
+    int-to-long v0, v0
+    add-long/2addr v3, v0
+  .line 220
+    new-instance v0, Ljava/util/Date;
+    invoke-direct { v0, v3, v4 }, Ljava/util/Date;-><init>(J)V
+    invoke-virtual { p0, v0 }, Ljava/util/Calendar;->setTime(Ljava/util/Date;)V
+  .line 221
+    invoke-virtual { p0, v2 }, Ljava/util/Calendar;->get(I)I
+    move-result p0
+    int-to-long v0, p0
+    add-long/2addr v3, v0
+    return-wide v3
+  :L1
+  .line 223
+    invoke-static { p0 }, Lcom/google/zxing/client/result/CalendarParsedResult;->parseDateTimeString(Ljava/lang/String;)J
+    move-result-wide v0
+    return-wide v0
+  :L2
+  .line 201
+    new-instance v0, Ljava/text/ParseException;
+    invoke-direct { v0, p0, v1 }, Ljava/text/ParseException;-><init>(Ljava/lang/String;I)V
+    throw v0
+.end method
+
+.method private static parseDateTimeString(Ljava/lang/String;)J
+  .annotation system Ldalvik/annotation/Throws;
+    value = {
+      Ljava/text/ParseException;
+    }
+  .end annotation
+  .registers 4
+  .line 255
+    new-instance v0, Ljava/text/SimpleDateFormat;
+    const-string/jumbo v1, "yyyyMMdd'T'HHmmss"
+    sget-object v2, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
+    invoke-direct { v0, v1, v2 }, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+  .line 256
+    invoke-virtual { v0, p0 }, Ljava/text/DateFormat;->parse(Ljava/lang/String;)Ljava/util/Date;
+    move-result-object p0
+    invoke-virtual { p0 }, Ljava/util/Date;->getTime()J
+    move-result-wide v0
+    return-wide v0
+.end method
+
+.method private static parseDurationMS(Ljava/lang/CharSequence;)J
+  .registers 8
+    const-wide/16 v0, -1
+    if-nez p0, :L0
+    return-wide v0
+  :L0
+  .line 240
+    sget-object v2, Lcom/google/zxing/client/result/CalendarParsedResult;->RFC2445_DURATION:Ljava/util/regex/Pattern;
+    invoke-virtual { v2, p0 }, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    move-result-object p0
+  .line 241
+    invoke-virtual { p0 }, Ljava/util/regex/Matcher;->matches()Z
+    move-result v2
+    if-nez v2, :L1
+    return-wide v0
+  :L1
+    const-wide/16 v0, 0
+    const/4 v2, 0
+  :L2
+  .line 245
+    sget-object v3, Lcom/google/zxing/client/result/CalendarParsedResult;->RFC2445_DURATION_FIELD_UNITS:[J
+    array-length v4, v3
+    if-ge v2, v4, :L4
+    add-int/lit8 v4, v2, 1
+  .line 246
+    invoke-virtual { p0, v4 }, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    move-result-object v5
+    if-eqz v5, :L3
+  .line 248
+    aget-wide v2, v3, v2
+    invoke-static { v5 }, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    move-result v5
+    int-to-long v5, v5
+    mul-long/2addr v2, v5
+    add-long/2addr v0, v2
+  :L3
+    move v2, v4
+    goto :L2
+  :L4
+    return-wide v0
+.end method
+
+.method public getAttendees()[Ljava/lang/String;
+  .registers 2
+  .line 164
+    iget-object v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->attendees:[Ljava/lang/String;
+    return-object v0
+.end method
+
+.method public getDescription()Ljava/lang/String;
+  .registers 2
+  .line 168
+    iget-object v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->description:Ljava/lang/String;
+    return-object v0
+.end method
+
+.method public getDisplayResult()Ljava/lang/String;
+  .registers 5
+  .line 181
+    new-instance v0, Ljava/lang/StringBuilder;
+    const/16 v1, 100
+    invoke-direct { v0, v1 }, Ljava/lang/StringBuilder;-><init>(I)V
+  .line 182
+    iget-object v1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->summary:Ljava/lang/String;
+    invoke-static { v1, v0 }, Lcom/google/zxing/client/result/CalendarParsedResult;->maybeAppend(Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  .line 183
+    iget-boolean v1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->startAllDay:Z
+    iget-wide v2, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->start:J
+    invoke-static { v1, v2, v3 }, Lcom/google/zxing/client/result/CalendarParsedResult;->format(ZJ)Ljava/lang/String;
+    move-result-object v1
+    invoke-static { v1, v0 }, Lcom/google/zxing/client/result/CalendarParsedResult;->maybeAppend(Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  .line 184
+    iget-boolean v1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->endAllDay:Z
+    iget-wide v2, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->end:J
+    invoke-static { v1, v2, v3 }, Lcom/google/zxing/client/result/CalendarParsedResult;->format(ZJ)Ljava/lang/String;
+    move-result-object v1
+    invoke-static { v1, v0 }, Lcom/google/zxing/client/result/CalendarParsedResult;->maybeAppend(Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  .line 185
+    iget-object v1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->location:Ljava/lang/String;
+    invoke-static { v1, v0 }, Lcom/google/zxing/client/result/CalendarParsedResult;->maybeAppend(Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  .line 186
+    iget-object v1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->organizer:Ljava/lang/String;
+    invoke-static { v1, v0 }, Lcom/google/zxing/client/result/CalendarParsedResult;->maybeAppend(Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  .line 187
+    iget-object v1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->attendees:[Ljava/lang/String;
+    invoke-static { v1, v0 }, Lcom/google/zxing/client/result/CalendarParsedResult;->maybeAppend([Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  .line 188
+    iget-object v1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->description:Ljava/lang/String;
+    invoke-static { v1, v0 }, Lcom/google/zxing/client/result/CalendarParsedResult;->maybeAppend(Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  .line 189
+    invoke-virtual { v0 }, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public getEnd()Ljava/util/Date;
+  .annotation runtime Ljava/lang/Deprecated;
+  .end annotation
+  .registers 5
+  .line 137
+    iget-wide v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->end:J
+    const-wide/16 v2, 0
+    cmp-long v0, v0, v2
+    if-gez v0, :L0
+    const/4 v0, 0
+    return-object v0
+  :L0
+    new-instance v0, Ljava/util/Date;
+    iget-wide v1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->end:J
+    invoke-direct { v0, v1, v2 }, Ljava/util/Date;-><init>(J)V
+    return-object v0
+.end method
+
+.method public getEndTimestamp()J
+  .registers 3
+  .line 145
+    iget-wide v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->end:J
+    return-wide v0
+.end method
+
+.method public getLatitude()D
+  .registers 3
+  .line 172
+    iget-wide v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->latitude:D
+    return-wide v0
+.end method
+
+.method public getLocation()Ljava/lang/String;
+  .registers 2
+  .line 156
+    iget-object v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->location:Ljava/lang/String;
+    return-object v0
+.end method
+
+.method public getLongitude()D
+  .registers 3
+  .line 176
+    iget-wide v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->longitude:D
+    return-wide v0
+.end method
+
+.method public getOrganizer()Ljava/lang/String;
+  .registers 2
+  .line 160
+    iget-object v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->organizer:Ljava/lang/String;
+    return-object v0
+.end method
+
+.method public getStart()Ljava/util/Date;
+  .annotation runtime Ljava/lang/Deprecated;
+  .end annotation
+  .registers 4
+  .line 113
+    new-instance v0, Ljava/util/Date;
+    iget-wide v1, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->start:J
+    invoke-direct { v0, v1, v2 }, Ljava/util/Date;-><init>(J)V
+    return-object v0
+.end method
+
+.method public getStartTimestamp()J
+  .registers 3
+  .line 121
+    iget-wide v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->start:J
+    return-wide v0
+.end method
+
+.method public getSummary()Ljava/lang/String;
+  .registers 2
+  .line 104
+    iget-object v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->summary:Ljava/lang/String;
+    return-object v0
+.end method
+
+.method public isEndAllDay()Z
+  .registers 2
+  .line 152
+    iget-boolean v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->endAllDay:Z
+    return v0
+.end method
+
+.method public isStartAllDay()Z
+  .registers 2
+  .line 128
+    iget-boolean v0, p0, Lcom/google/zxing/client/result/CalendarParsedResult;->startAllDay:Z
+    return v0
+.end method

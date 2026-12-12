@@ -1,0 +1,26 @@
+.class Lcom/bumptech/glide/util/Executors$2;
+.super Ljava/lang/Object;
+.implements Ljava/util/concurrent/Executor;
+.source "Executors.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/bumptech/glide/util/Executors;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.method constructor <init>()V
+  .registers 1
+  .line 23
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public execute(Ljava/lang/Runnable;)V
+  .registers 2
+  .line 26
+    invoke-interface { p1 }, Ljava/lang/Runnable;->run()V
+    return-void
+.end method

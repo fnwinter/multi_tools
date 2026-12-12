@@ -1,0 +1,33 @@
+.class Lcom/luck/picture/lib/thread/PictureThreadUtils$2;
+.super Ljava/util/TimerTask;
+.source "PictureThreadUtils.java"
+
+.annotation system Ldalvik/annotation/EnclosingMethod;
+  value = Lcom/luck/picture/lib/thread/PictureThreadUtils;->execute(Ljava/util/concurrent/ExecutorService;Lcom/luck/picture/lib/thread/PictureThreadUtils$Task;JJLjava/util/concurrent/TimeUnit;)V
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.field final synthetic val$pool:Ljava/util/concurrent/ExecutorService;
+
+.field final synthetic val$task:Lcom/luck/picture/lib/thread/PictureThreadUtils$Task;
+
+.method constructor <init>(Ljava/util/concurrent/ExecutorService;Lcom/luck/picture/lib/thread/PictureThreadUtils$Task;)V
+  .registers 3
+  .line 960
+    iput-object p1, p0, Lcom/luck/picture/lib/thread/PictureThreadUtils$2;->val$pool:Ljava/util/concurrent/ExecutorService;
+    iput-object p2, p0, Lcom/luck/picture/lib/thread/PictureThreadUtils$2;->val$task:Lcom/luck/picture/lib/thread/PictureThreadUtils$Task;
+    invoke-direct { p0 }, Ljava/util/TimerTask;-><init>()V
+    return-void
+.end method
+
+.method public run()V
+  .registers 3
+  .line 963
+    iget-object v0, p0, Lcom/luck/picture/lib/thread/PictureThreadUtils$2;->val$pool:Ljava/util/concurrent/ExecutorService;
+    iget-object v1, p0, Lcom/luck/picture/lib/thread/PictureThreadUtils$2;->val$task:Lcom/luck/picture/lib/thread/PictureThreadUtils$Task;
+    invoke-interface { v0, v1 }, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+    return-void
+.end method

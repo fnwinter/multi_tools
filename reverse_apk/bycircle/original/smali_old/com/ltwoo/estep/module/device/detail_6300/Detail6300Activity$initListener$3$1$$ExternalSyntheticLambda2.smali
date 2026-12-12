@@ -1,0 +1,26 @@
+.class public final synthetic Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity$initListener$3$1$$ExternalSyntheticLambda2;
+.super Ljava/lang/Object;
+.implements Ljava/lang/Runnable;
+.source "D8$$SyntheticClass"
+
+.field public final synthetic f$0:Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity;
+
+.field public final synthetic f$1:Lcom/kongzue/dialogx/dialogs/CustomDialog;
+
+.method public synthetic constructor <init>(Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity;Lcom/kongzue/dialogx/dialogs/CustomDialog;)V
+  .registers 3
+  .line 0
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    iput-object p1, p0, Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity$initListener$3$1$$ExternalSyntheticLambda2;->f$0:Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity;
+    iput-object p2, p0, Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity$initListener$3$1$$ExternalSyntheticLambda2;->f$1:Lcom/kongzue/dialogx/dialogs/CustomDialog;
+    return-void
+.end method
+
+.method public final run()V
+  .registers 3
+  .line 0
+    iget-object v0, p0, Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity$initListener$3$1$$ExternalSyntheticLambda2;->f$0:Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity;
+    iget-object v1, p0, Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity$initListener$3$1$$ExternalSyntheticLambda2;->f$1:Lcom/kongzue/dialogx/dialogs/CustomDialog;
+    invoke-static { v0, v1 }, Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity$initListener$3$1;->$r8$lambda$ayX6fyUQgvd38Kn9h_X1EjZ4Mhc(Lcom/ltwoo/estep/module/device/detail_6300/Detail6300Activity;Lcom/kongzue/dialogx/dialogs/CustomDialog;)V
+    return-void
+.end method

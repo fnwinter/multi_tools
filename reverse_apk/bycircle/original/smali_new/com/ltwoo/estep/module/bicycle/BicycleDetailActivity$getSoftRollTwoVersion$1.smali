@@ -1,0 +1,137 @@
+.class public final Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity$getSoftRollTwoVersion$1;
+.super Lcom/ltwoo/estep/base/RxSubscriber;
+.source "BicycleDetailActivity.kt"
+
+.annotation system Ldalvik/annotation/EnclosingMethod;
+  value = Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity;->getSoftRollTwoVersion(Ljava/lang/String;Ljava/lang/String;)V
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 25
+  name = null
+.end annotation
+.annotation system Ldalvik/annotation/Signature;
+  value = {
+    "Lcom/ltwoo/estep/base/RxSubscriber<",
+    "Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;",
+    ">;"
+  }
+.end annotation
+.annotation runtime Lkotlin/Metadata;
+  d1 = {
+    "\u0000%\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0003*\u0001\u0000\u0008\n\u0018\u00002\n\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u0001J\u0012\u0010\u0003\u001a\u00020\u00042\u0008\u0010\u0005\u001a\u0004\u0018\u00010\u0006H\u0014J\u0010\u0010\u0007\u001a\u00020\u00042\u0006\u0010\u0008\u001a\u00020\tH\u0016J\u0012\u0010\n\u001a\u00020\u00042\u0008\u0010\u000b\u001a\u0004\u0018\u00010\u0002H\u0015\u00a8\u0006\u000c"
+  }
+  d2 = {
+    "com/ltwoo/estep/module/bicycle/BicycleDetailActivity$getSoftRollTwoVersion$1",
+    "Lcom/ltwoo/estep/base/RxSubscriber;",
+    "Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;",
+    "_onError",
+    "",
+    "message",
+    "",
+    "onSubscribe",
+    "d",
+    "Lio/reactivex/rxjava3/disposables/Disposable;",
+    "_onNext",
+    "t",
+    "app_ltwooGoogleRelease"
+  }
+  k = 1
+  mv = {
+    2,
+    3,
+    0
+  }
+  xi = 48
+.end annotation
+
+.field final synthetic $oldVersion:Ljava/lang/String;
+
+.field final synthetic this$0:Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity;
+
+.method constructor <init>(Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity;Ljava/lang/String;)V
+  .registers 3
+    iput-object p1, p0, Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity$getSoftRollTwoVersion$1;->this$0:Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity;
+    iput-object p2, p0, Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity$getSoftRollTwoVersion$1;->$oldVersion:Ljava/lang/String;
+  .line 576
+    check-cast p1, Landroid/content/Context;
+    const/4 p2, 0
+    invoke-direct { p0, p1, p2 }, Lcom/ltwoo/estep/base/RxSubscriber;-><init>(Landroid/content/Context;Z)V
+    return-void
+.end method
+
+.method protected _onError(Ljava/lang/String;)V
+  .registers 2
+    return-void
+.end method
+
+.method protected _onNext(Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;)V
+  .registers 11
+    if-eqz p1, :L1
+  .line 586
+    iget-object v0, p0, Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity$getSoftRollTwoVersion$1;->this$0:Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity;
+    iget-object v5, p0, Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity$getSoftRollTwoVersion$1;->$oldVersion:Ljava/lang/String;
+  .line 587
+    iget-object v1, p1, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;->code:Ljava/lang/Integer;
+    if-nez v1, :L0
+    goto :L1
+  :L0
+    invoke-virtual { v1 }, Ljava/lang/Integer;->intValue()I
+    move-result v1
+    const/16 v2, 200
+    if-ne v1, v2, :L1
+  .line 588
+    iget-object v1, p1, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;->data:Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;
+    if-eqz v1, :L1
+  .line 589
+    new-instance v1, Lcom/ltwoo/estep/module/device/DeviceUpdateBean;
+  .line 590
+    iget-object v2, p1, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;->data:Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;
+    iget-object v2, v2, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;->content:Ljava/lang/String;
+  .line 591
+    iget-object v3, p1, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;->data:Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;
+    iget-object v3, v3, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;->downUrl:Ljava/lang/String;
+  .line 592
+    iget-object v4, p1, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;->data:Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;
+    iget-object v4, v4, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;->updateType:Ljava/lang/Integer;
+    const-string/jumbo v6, "updateType"
+    invoke-static { v4, v6 }, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+    check-cast v4, Ljava/lang/Number;
+    invoke-virtual { v4 }, Ljava/lang/Number;->intValue()I
+    move-result v4
+  .line 594
+    iget-object v6, p1, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;->data:Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;
+    iget-object v6, v6, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;->version:Ljava/lang/String;
+  .line 595
+    iget-object v7, p1, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;->data:Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;
+    iget-object v7, v7, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;->childVersion:Ljava/lang/String;
+  .line 596
+    iget-object p1, p1, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;->data:Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;
+    iget-object p1, p1, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean$DataBean;->upgradeCategory:Ljava/lang/Integer;
+    const-string/jumbo v8, "upgradeCategory"
+    invoke-static { p1, v8 }, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+    check-cast p1, Ljava/lang/Number;
+    invoke-virtual { p1 }, Ljava/lang/Number;->intValue()I
+    move-result v8
+  .line 589
+    invoke-direct/range { v1 .. v8 }, Lcom/ltwoo/estep/module/device/DeviceUpdateBean;-><init>(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+    invoke-static { v0, v1 }, Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity;->access$setDeviceUpdateBean$p(Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity;Lcom/ltwoo/estep/module/device/DeviceUpdateBean;)V
+  .line 598
+    invoke-static { v0 }, Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity;->access$hasBlePermission(Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity;)V
+  :L1
+    return-void
+.end method
+
+.method public bridge synthetic _onNext(Ljava/lang/Object;)V
+  .registers 2
+  .line 576
+    check-cast p1, Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;
+    invoke-virtual { p0, p1 }, Lcom/ltwoo/estep/module/bicycle/BicycleDetailActivity$getSoftRollTwoVersion$1;->_onNext(Lcom/ltwoo/estep/module/device/detail_2202/SoftRollTwoVersionBean;)V
+    return-void
+.end method
+
+.method public onSubscribe(Lio/reactivex/rxjava3/disposables/Disposable;)V
+  .registers 3
+    const-string v0, "d"
+    invoke-static { p1, v0 }, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+    return-void
+.end method

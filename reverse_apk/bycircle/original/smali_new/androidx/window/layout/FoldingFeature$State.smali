@@ -1,0 +1,80 @@
+.class public final Landroidx/window/layout/FoldingFeature$State;
+.super Ljava/lang/Object;
+.source "FoldingFeature.kt"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Landroidx/window/layout/FoldingFeature;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 25
+  name = "State"
+.end annotation
+.annotation system Ldalvik/annotation/MemberClasses;
+  value = {
+    Landroidx/window/layout/FoldingFeature$State$Companion;
+  }
+.end annotation
+.annotation runtime Lkotlin/Metadata;
+  d1 = {
+    "\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\u0008\u0004\u0018\u0000 \u00062\u00020\u0001:\u0001\u0006B\u000f\u0008\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u00a2\u0006\u0002\u0010\u0004J\u0008\u0010\u0005\u001a\u00020\u0003H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004\u00a2\u0006\u0002\n\u0000\u00a8\u0006\u0007"
+  }
+  d2 = {
+    "Landroidx/window/layout/FoldingFeature$State;",
+    "",
+    "description",
+    "",
+    "(Ljava/lang/String;)V",
+    "toString",
+    "Companion",
+    "window_release"
+  }
+  k = 1
+  mv = {
+    1,
+    6,
+    0
+  }
+  xi = 48
+.end annotation
+
+.field public final static Companion:Landroidx/window/layout/FoldingFeature$State$Companion;
+
+.field public final static FLAT:Landroidx/window/layout/FoldingFeature$State;
+
+.field public final static HALF_OPENED:Landroidx/window/layout/FoldingFeature$State;
+
+.field private final description:Ljava/lang/String;
+
+.method static constructor <clinit>()V
+  .registers 2
+    new-instance v0, Landroidx/window/layout/FoldingFeature$State$Companion;
+    const/4 v1, 0
+    invoke-direct { v0, v1 }, Landroidx/window/layout/FoldingFeature$State$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+    sput-object v0, Landroidx/window/layout/FoldingFeature$State;->Companion:Landroidx/window/layout/FoldingFeature$State$Companion;
+  .line 98
+    new-instance v0, Landroidx/window/layout/FoldingFeature$State;
+    const-string v1, "FLAT"
+    invoke-direct { v0, v1 }, Landroidx/window/layout/FoldingFeature$State;-><init>(Ljava/lang/String;)V
+    sput-object v0, Landroidx/window/layout/FoldingFeature$State;->FLAT:Landroidx/window/layout/FoldingFeature$State;
+  .line 108
+    new-instance v0, Landroidx/window/layout/FoldingFeature$State;
+    const-string v1, "HALF_OPENED"
+    invoke-direct { v0, v1 }, Landroidx/window/layout/FoldingFeature$State;-><init>(Ljava/lang/String;)V
+    sput-object v0, Landroidx/window/layout/FoldingFeature$State;->HALF_OPENED:Landroidx/window/layout/FoldingFeature$State;
+    return-void
+.end method
+
+.method private constructor <init>(Ljava/lang/String;)V
+  .registers 2
+  .line 84
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    iput-object p1, p0, Landroidx/window/layout/FoldingFeature$State;->description:Ljava/lang/String;
+    return-void
+.end method
+
+.method public toString()Ljava/lang/String;
+  .registers 2
+  .line 87
+    iget-object v0, p0, Landroidx/window/layout/FoldingFeature$State;->description:Ljava/lang/String;
+    return-object v0
+.end method

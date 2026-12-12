@@ -1,0 +1,68 @@
+.class Lcom/google/android/material/search/SearchBar$SavedState;
+.super Landroidx/customview/view/AbsSavedState;
+.source "SearchBar.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/google/android/material/search/SearchBar;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 8
+  name = "SavedState"
+.end annotation
+
+.field public final static CREATOR:Landroid/os/Parcelable$Creator;
+  .annotation system Ldalvik/annotation/Signature;
+    value = {
+      "Landroid/os/Parcelable$Creator<",
+      "Lcom/google/android/material/search/SearchBar$SavedState;",
+      ">;"
+    }
+  .end annotation
+.end field
+
+.field text:Ljava/lang/String;
+
+.method static constructor <clinit>()V
+  .registers 1
+  .line 1119
+    new-instance v0, Lcom/google/android/material/search/SearchBar$SavedState$1;
+    invoke-direct { v0 }, Lcom/google/android/material/search/SearchBar$SavedState$1;-><init>()V
+    sput-object v0, Lcom/google/android/material/search/SearchBar$SavedState;->CREATOR:Landroid/os/Parcelable$Creator;
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/os/Parcel;)V
+  .registers 3
+    const/4 v0, 0
+  .line 1107
+    invoke-direct { p0, p1, v0 }, Lcom/google/android/material/search/SearchBar$SavedState;-><init>(Landroid/os/Parcel;Ljava/lang/ClassLoader;)V
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/os/Parcel;Ljava/lang/ClassLoader;)V
+  .registers 3
+  .line 1111
+    invoke-direct { p0, p1, p2 }, Landroidx/customview/view/AbsSavedState;-><init>(Landroid/os/Parcel;Ljava/lang/ClassLoader;)V
+  .line 1112
+    invoke-virtual { p1 }, Landroid/os/Parcel;->readString()Ljava/lang/String;
+    move-result-object p1
+    iput-object p1, p0, Lcom/google/android/material/search/SearchBar$SavedState;->text:Ljava/lang/String;
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/os/Parcelable;)V
+  .registers 2
+  .line 1116
+    invoke-direct { p0, p1 }, Landroidx/customview/view/AbsSavedState;-><init>(Landroid/os/Parcelable;)V
+    return-void
+.end method
+
+.method public writeToParcel(Landroid/os/Parcel;I)V
+  .registers 3
+  .line 1140
+    invoke-super { p0, p1, p2 }, Landroidx/customview/view/AbsSavedState;->writeToParcel(Landroid/os/Parcel;I)V
+  .line 1141
+    iget-object p2, p0, Lcom/google/android/material/search/SearchBar$SavedState;->text:Ljava/lang/String;
+    invoke-virtual { p1, p2 }, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
+    return-void
+.end method

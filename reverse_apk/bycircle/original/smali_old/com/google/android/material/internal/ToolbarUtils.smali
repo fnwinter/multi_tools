@@ -1,0 +1,288 @@
+.class public Lcom/google/android/material/internal/ToolbarUtils;
+.super Ljava/lang/Object;
+.source "ToolbarUtils.java"
+
+.field private final static VIEW_TOP_COMPARATOR:Ljava/util/Comparator;
+  .annotation system Ldalvik/annotation/Signature;
+    value = {
+      "Ljava/util/Comparator<",
+      "Landroid/view/View;",
+      ">;"
+    }
+  .end annotation
+.end field
+
+.method static constructor <clinit>()V
+  .registers 1
+  .line 48
+    new-instance v0, Lcom/google/android/material/internal/ToolbarUtils$1;
+    invoke-direct { v0 }, Lcom/google/android/material/internal/ToolbarUtils$1;-><init>()V
+    sput-object v0, Lcom/google/android/material/internal/ToolbarUtils;->VIEW_TOP_COMPARATOR:Ljava/util/Comparator;
+    return-void
+.end method
+
+.method private constructor <init>()V
+  .registers 1
+  .line 56
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public static getActionMenuItemView(Landroidx/appcompat/widget/Toolbar;I)Landroidx/appcompat/view/menu/ActionMenuItemView;
+  .registers 5
+  .line 156
+    invoke-static { p0 }, Lcom/google/android/material/internal/ToolbarUtils;->getActionMenuView(Landroidx/appcompat/widget/Toolbar;)Landroidx/appcompat/widget/ActionMenuView;
+    move-result-object p0
+    if-eqz p0, :L2
+    const/4 v0, 0
+  :L0
+  .line 158
+    invoke-virtual { p0 }, Landroidx/appcompat/widget/ActionMenuView;->getChildCount()I
+    move-result v1
+    if-ge v0, v1, :L2
+  .line 159
+    invoke-virtual { p0, v0 }, Landroidx/appcompat/widget/ActionMenuView;->getChildAt(I)Landroid/view/View;
+    move-result-object v1
+  .line 160
+    instance-of v2, v1, Landroidx/appcompat/view/menu/ActionMenuItemView;
+    if-eqz v2, :L1
+  .line 161
+    check-cast v1, Landroidx/appcompat/view/menu/ActionMenuItemView;
+  .line 162
+    invoke-virtual { v1 }, Landroidx/appcompat/view/menu/ActionMenuItemView;->getItemData()Landroidx/appcompat/view/menu/MenuItemImpl;
+    move-result-object v2
+    invoke-virtual { v2 }, Landroidx/appcompat/view/menu/MenuItemImpl;->getItemId()I
+    move-result v2
+    if-ne v2, p1, :L1
+    return-object v1
+  :L1
+    add-int/lit8 v0, v0, 1
+    goto :L0
+  :L2
+    const/4 p0, 0
+    return-object p0
+.end method
+
+.method public static getActionMenuView(Landroidx/appcompat/widget/Toolbar;)Landroidx/appcompat/widget/ActionMenuView;
+  .registers 4
+    const/4 v0, 0
+  :L0
+  .line 125
+    invoke-virtual { p0 }, Landroidx/appcompat/widget/Toolbar;->getChildCount()I
+    move-result v1
+    if-ge v0, v1, :L2
+  .line 126
+    invoke-virtual { p0, v0 }, Landroidx/appcompat/widget/Toolbar;->getChildAt(I)Landroid/view/View;
+    move-result-object v1
+  .line 127
+    instance-of v2, v1, Landroidx/appcompat/widget/ActionMenuView;
+    if-eqz v2, :L1
+  .line 128
+    check-cast v1, Landroidx/appcompat/widget/ActionMenuView;
+    return-object v1
+  :L1
+    add-int/lit8 v0, v0, 1
+    goto :L0
+  :L2
+    const/4 p0, 0
+    return-object p0
+.end method
+
+.method private static getImageView(Landroidx/appcompat/widget/Toolbar;Landroid/graphics/drawable/Drawable;)Landroid/widget/ImageView;
+  .registers 7
+    const/4 v0, 0
+    if-nez p1, :L0
+    return-object v0
+  :L0
+    const/4 v1, 0
+  :L1
+  .line 96
+    invoke-virtual { p0 }, Landroidx/appcompat/widget/Toolbar;->getChildCount()I
+    move-result v2
+    if-ge v1, v2, :L3
+  .line 97
+    invoke-virtual { p0, v1 }, Landroidx/appcompat/widget/Toolbar;->getChildAt(I)Landroid/view/View;
+    move-result-object v2
+  .line 98
+    instance-of v3, v2, Landroid/widget/ImageView;
+    if-eqz v3, :L2
+  .line 99
+    check-cast v2, Landroid/widget/ImageView;
+  .line 100
+    invoke-virtual { v2 }, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+    move-result-object v3
+    if-eqz v3, :L2
+  .line 102
+    invoke-virtual { v3 }, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
+    move-result-object v4
+    if-eqz v4, :L2
+  .line 103
+    invoke-virtual { v3 }, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
+    move-result-object v3
+    invoke-virtual { p1 }, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
+    move-result-object v4
+    invoke-virtual { v3, v4 }, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :L2
+    return-object v2
+  :L2
+    add-int/lit8 v1, v1, 1
+    goto :L1
+  :L3
+    return-object v0
+.end method
+
+.method public static getLogoImageView(Landroidx/appcompat/widget/Toolbar;)Landroid/widget/ImageView;
+  .registers 2
+  .line 88
+    invoke-virtual { p0 }, Landroidx/appcompat/widget/Toolbar;->getLogo()Landroid/graphics/drawable/Drawable;
+    move-result-object v0
+    invoke-static { p0, v0 }, Lcom/google/android/material/internal/ToolbarUtils;->getImageView(Landroidx/appcompat/widget/Toolbar;Landroid/graphics/drawable/Drawable;)Landroid/widget/ImageView;
+    move-result-object p0
+    return-object p0
+.end method
+
+.method public static getNavigationIconButton(Landroidx/appcompat/widget/Toolbar;)Landroid/widget/ImageButton;
+  .registers 6
+  .line 136
+    invoke-virtual { p0 }, Landroidx/appcompat/widget/Toolbar;->getNavigationIcon()Landroid/graphics/drawable/Drawable;
+    move-result-object v0
+    const/4 v1, 0
+    if-nez v0, :L0
+    return-object v1
+  :L0
+    const/4 v2, 0
+  :L1
+  .line 140
+    invoke-virtual { p0 }, Landroidx/appcompat/widget/Toolbar;->getChildCount()I
+    move-result v3
+    if-ge v2, v3, :L3
+  .line 141
+    invoke-virtual { p0, v2 }, Landroidx/appcompat/widget/Toolbar;->getChildAt(I)Landroid/view/View;
+    move-result-object v3
+  .line 142
+    instance-of v4, v3, Landroid/widget/ImageButton;
+    if-eqz v4, :L2
+  .line 143
+    check-cast v3, Landroid/widget/ImageButton;
+  .line 144
+    invoke-virtual { v3 }, Landroid/widget/ImageButton;->getDrawable()Landroid/graphics/drawable/Drawable;
+    move-result-object v4
+    if-ne v4, v0, :L2
+    return-object v3
+  :L2
+    add-int/lit8 v2, v2, 1
+    goto :L1
+  :L3
+    return-object v1
+.end method
+
+.method public static getSecondaryActionMenuItemView(Landroidx/appcompat/widget/Toolbar;)Landroid/view/View;
+  .registers 3
+  .line 113
+    invoke-static { p0 }, Lcom/google/android/material/internal/ToolbarUtils;->getActionMenuView(Landroidx/appcompat/widget/Toolbar;)Landroidx/appcompat/widget/ActionMenuView;
+    move-result-object p0
+    if-eqz p0, :L0
+  .line 116
+    invoke-virtual { p0 }, Landroidx/appcompat/widget/ActionMenuView;->getChildCount()I
+    move-result v0
+    const/4 v1, 1
+    if-le v0, v1, :L0
+    const/4 v0, 0
+  .line 117
+    invoke-virtual { p0, v0 }, Landroidx/appcompat/widget/ActionMenuView;->getChildAt(I)Landroid/view/View;
+    move-result-object p0
+    return-object p0
+  :L0
+    const/4 p0, 0
+    return-object p0
+.end method
+
+.method public static getSubtitleTextView(Landroidx/appcompat/widget/Toolbar;)Landroid/widget/TextView;
+  .registers 2
+  .line 68
+    invoke-virtual { p0 }, Landroidx/appcompat/widget/Toolbar;->getSubtitle()Ljava/lang/CharSequence;
+    move-result-object v0
+    invoke-static { p0, v0 }, Lcom/google/android/material/internal/ToolbarUtils;->getTextViewsWithText(Landroidx/appcompat/widget/Toolbar;Ljava/lang/CharSequence;)Ljava/util/List;
+    move-result-object p0
+  .line 69
+    invoke-interface { p0 }, Ljava/util/List;->isEmpty()Z
+    move-result v0
+    if-eqz v0, :L0
+    const/4 p0, 0
+    goto :L1
+  :L0
+    sget-object v0, Lcom/google/android/material/internal/ToolbarUtils;->VIEW_TOP_COMPARATOR:Ljava/util/Comparator;
+    invoke-static { p0, v0 }, Ljava/util/Collections;->max(Ljava/util/Collection;Ljava/util/Comparator;)Ljava/lang/Object;
+    move-result-object p0
+    check-cast p0, Landroid/widget/TextView;
+  :L1
+    return-object p0
+.end method
+
+.method private static getTextViewsWithText(Landroidx/appcompat/widget/Toolbar;Ljava/lang/CharSequence;)Ljava/util/List;
+  .annotation system Ldalvik/annotation/Signature;
+    value = {
+      "(",
+      "Landroidx/appcompat/widget/Toolbar;",
+      "Ljava/lang/CharSequence;",
+      ")",
+      "Ljava/util/List<",
+      "Landroid/widget/TextView;",
+      ">;"
+    }
+  .end annotation
+  .registers 6
+  .line 73
+    new-instance v0, Ljava/util/ArrayList;
+    invoke-direct { v0 }, Ljava/util/ArrayList;-><init>()V
+    const/4 v1, 0
+  :L0
+  .line 74
+    invoke-virtual { p0 }, Landroidx/appcompat/widget/Toolbar;->getChildCount()I
+    move-result v2
+    if-ge v1, v2, :L2
+  .line 75
+    invoke-virtual { p0, v1 }, Landroidx/appcompat/widget/Toolbar;->getChildAt(I)Landroid/view/View;
+    move-result-object v2
+  .line 76
+    instance-of v3, v2, Landroid/widget/TextView;
+    if-eqz v3, :L1
+  .line 77
+    check-cast v2, Landroid/widget/TextView;
+  .line 78
+    invoke-virtual { v2 }, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+    move-result-object v3
+    invoke-static { v3, p1 }, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    move-result v3
+    if-eqz v3, :L1
+  .line 79
+    invoke-interface { v0, v2 }, Ljava/util/List;->add(Ljava/lang/Object;)Z
+  :L1
+    add-int/lit8 v1, v1, 1
+    goto :L0
+  :L2
+    return-object v0
+.end method
+
+.method public static getTitleTextView(Landroidx/appcompat/widget/Toolbar;)Landroid/widget/TextView;
+  .registers 2
+  .line 62
+    invoke-virtual { p0 }, Landroidx/appcompat/widget/Toolbar;->getTitle()Ljava/lang/CharSequence;
+    move-result-object v0
+    invoke-static { p0, v0 }, Lcom/google/android/material/internal/ToolbarUtils;->getTextViewsWithText(Landroidx/appcompat/widget/Toolbar;Ljava/lang/CharSequence;)Ljava/util/List;
+    move-result-object p0
+  .line 63
+    invoke-interface { p0 }, Ljava/util/List;->isEmpty()Z
+    move-result v0
+    if-eqz v0, :L0
+    const/4 p0, 0
+    goto :L1
+  :L0
+    sget-object v0, Lcom/google/android/material/internal/ToolbarUtils;->VIEW_TOP_COMPARATOR:Ljava/util/Comparator;
+    invoke-static { p0, v0 }, Ljava/util/Collections;->min(Ljava/util/Collection;Ljava/util/Comparator;)Ljava/lang/Object;
+    move-result-object p0
+    check-cast p0, Landroid/widget/TextView;
+  :L1
+    return-object p0
+.end method

@@ -1,0 +1,13 @@
+.class public interface abstract annotation Landroidx/room/ProvidedTypeConverter;
+.super Ljava/lang/Object;
+.implements Ljava/lang/annotation/Annotation;
+.source "ProvidedTypeConverter.java"
+
+.annotation runtime Ljava/lang/annotation/Retention;
+  value = .enum Ljava/lang/annotation/RetentionPolicy;->CLASS:Ljava/lang/annotation/RetentionPolicy;
+.end annotation
+.annotation runtime Ljava/lang/annotation/Target;
+  value = {
+    .enum Ljava/lang/annotation/ElementType;->TYPE:Ljava/lang/annotation/ElementType;
+  }
+.end annotation

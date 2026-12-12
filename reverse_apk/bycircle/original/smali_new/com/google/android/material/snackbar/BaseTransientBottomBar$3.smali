@@ -1,0 +1,53 @@
+.class Lcom/google/android/material/snackbar/BaseTransientBottomBar$3;
+.super Ljava/lang/Object;
+.implements Landroidx/core/view/OnApplyWindowInsetsListener;
+.source "BaseTransientBottomBar.java"
+
+.annotation system Ldalvik/annotation/EnclosingMethod;
+  value = Lcom/google/android/material/snackbar/BaseTransientBottomBar;-><init>(Landroid/content/Context;Landroid/view/ViewGroup;Landroid/view/View;Lcom/google/android/material/snackbar/ContentViewCallback;)V
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.field final synthetic this$0:Lcom/google/android/material/snackbar/BaseTransientBottomBar;
+
+.method constructor <init>(Lcom/google/android/material/snackbar/BaseTransientBottomBar;)V
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      32784
+    }
+    names = {
+      null
+    }
+  .end annotation
+  .registers 2
+  .line 390
+    iput-object p1, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$3;->this$0:Lcom/google/android/material/snackbar/BaseTransientBottomBar;
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public onApplyWindowInsets(Landroid/view/View;Landroidx/core/view/WindowInsetsCompat;)Landroidx/core/view/WindowInsetsCompat;
+  .registers 4
+  .line 396
+    iget-object p1, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$3;->this$0:Lcom/google/android/material/snackbar/BaseTransientBottomBar;
+    invoke-virtual { p2 }, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetBottom()I
+    move-result v0
+    invoke-static { p1, v0 }, Lcom/google/android/material/snackbar/BaseTransientBottomBar;->access$602(Lcom/google/android/material/snackbar/BaseTransientBottomBar;I)I
+  .line 397
+    iget-object p1, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$3;->this$0:Lcom/google/android/material/snackbar/BaseTransientBottomBar;
+    invoke-virtual { p2 }, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetLeft()I
+    move-result v0
+    invoke-static { p1, v0 }, Lcom/google/android/material/snackbar/BaseTransientBottomBar;->access$702(Lcom/google/android/material/snackbar/BaseTransientBottomBar;I)I
+  .line 398
+    iget-object p1, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$3;->this$0:Lcom/google/android/material/snackbar/BaseTransientBottomBar;
+    invoke-virtual { p2 }, Landroidx/core/view/WindowInsetsCompat;->getSystemWindowInsetRight()I
+    move-result v0
+    invoke-static { p1, v0 }, Lcom/google/android/material/snackbar/BaseTransientBottomBar;->access$802(Lcom/google/android/material/snackbar/BaseTransientBottomBar;I)I
+  .line 399
+    iget-object p1, p0, Lcom/google/android/material/snackbar/BaseTransientBottomBar$3;->this$0:Lcom/google/android/material/snackbar/BaseTransientBottomBar;
+    invoke-static { p1 }, Lcom/google/android/material/snackbar/BaseTransientBottomBar;->access$900(Lcom/google/android/material/snackbar/BaseTransientBottomBar;)V
+    return-object p2
+.end method

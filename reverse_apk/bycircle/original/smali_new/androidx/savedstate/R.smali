@@ -1,0 +1,14 @@
+.class public final Landroidx/savedstate/R;
+.super Ljava/lang/Object;
+
+.annotation system Ldalvik/annotation/MemberClasses;
+  value = {
+    Landroidx/savedstate/R$id;
+  }
+.end annotation
+
+.method private constructor <init>()V
+  .registers 1
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method

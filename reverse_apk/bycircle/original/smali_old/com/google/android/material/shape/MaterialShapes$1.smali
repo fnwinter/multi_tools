@@ -1,0 +1,11 @@
+.class synthetic Lcom/google/android/material/shape/MaterialShapes$1;
+.super Ljava/lang/Object;
+.source "MaterialShapes.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/google/android/material/shape/MaterialShapes;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 4104
+  name = null
+.end annotation

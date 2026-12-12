@@ -1,0 +1,43 @@
+.class public interface abstract Lcom/bumptech/glide/load/ImageHeaderParser;
+.super Ljava/lang/Object;
+.source "ImageHeaderParser.java"
+
+.annotation system Ldalvik/annotation/MemberClasses;
+  value = {
+    Lcom/bumptech/glide/load/ImageHeaderParser$ImageType;
+  }
+.end annotation
+
+.field public final static UNKNOWN_ORIENTATION:I = -1
+
+.method public abstract getOrientation(Ljava/io/InputStream;Lcom/bumptech/glide/load/engine/bitmap_recycle/ArrayPool;)I
+  .annotation system Ldalvik/annotation/Throws;
+    value = {
+      Ljava/io/IOException;
+    }
+  .end annotation
+.end method
+
+.method public abstract getOrientation(Ljava/nio/ByteBuffer;Lcom/bumptech/glide/load/engine/bitmap_recycle/ArrayPool;)I
+  .annotation system Ldalvik/annotation/Throws;
+    value = {
+      Ljava/io/IOException;
+    }
+  .end annotation
+.end method
+
+.method public abstract getType(Ljava/io/InputStream;)Lcom/bumptech/glide/load/ImageHeaderParser$ImageType;
+  .annotation system Ldalvik/annotation/Throws;
+    value = {
+      Ljava/io/IOException;
+    }
+  .end annotation
+.end method
+
+.method public abstract getType(Ljava/nio/ByteBuffer;)Lcom/bumptech/glide/load/ImageHeaderParser$ImageType;
+  .annotation system Ldalvik/annotation/Throws;
+    value = {
+      Ljava/io/IOException;
+    }
+  .end annotation
+.end method

@@ -1,0 +1,105 @@
+.class final enum Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+.super Ljava/lang/Enum;
+.source "MaterialCalendar.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/google/android/material/datepicker/MaterialCalendar;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 16408
+  name = "CalendarSelector"
+.end annotation
+.annotation system Ldalvik/annotation/Signature;
+  value = {
+    "Ljava/lang/Enum<",
+    "Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;",
+    ">;"
+  }
+.end annotation
+
+.field private final static synthetic $VALUES:[Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+
+.field public final static enum DAY:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+
+.field public final static enum YEAR:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+
+.method private static synthetic $values()[Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+  .registers 2
+  .line 64
+    sget-object v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->DAY:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    sget-object v1, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->YEAR:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    filled-new-array { v0, v1 }, [Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method static constructor <clinit>()V
+  .registers 3
+  .line 65
+    new-instance v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    const-string v1, "DAY"
+    const/4 v2, 0
+    invoke-direct { v0, v1, v2 }, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;-><init>(Ljava/lang/String;I)V
+    sput-object v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->DAY:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+  .line 66
+    new-instance v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    const-string v1, "YEAR"
+    const/4 v2, 1
+    invoke-direct { v0, v1, v2 }, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;-><init>(Ljava/lang/String;I)V
+    sput-object v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->YEAR:Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+  .line 64
+    invoke-static { }, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->$values()[Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    move-result-object v0
+    sput-object v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->$VALUES:[Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    return-void
+.end method
+
+.method private constructor <init>(Ljava/lang/String;I)V
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      4096,
+      4096
+    }
+    names = {
+      null,
+      null
+    }
+  .end annotation
+  .annotation system Ldalvik/annotation/Signature;
+    value = {
+      "()V"
+    }
+  .end annotation
+  .registers 3
+  .line 64
+    invoke-direct { p0, p1, p2 }, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+    return-void
+.end method
+
+.method public static valueOf(Ljava/lang/String;)Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      32768
+    }
+    names = {
+      null
+    }
+  .end annotation
+  .registers 2
+  .line 64
+    const-class v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    invoke-static { v0, p0 }, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+    move-result-object p0
+    check-cast p0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    return-object p0
+.end method
+
+.method public static values()[Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+  .registers 1
+  .line 64
+    sget-object v0, Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->$VALUES:[Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    invoke-virtual { v0 }, [Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;->clone()Ljava/lang/Object;
+    move-result-object v0
+    check-cast v0, [Lcom/google/android/material/datepicker/MaterialCalendar$CalendarSelector;
+    return-object v0
+.end method

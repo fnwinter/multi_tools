@@ -1,0 +1,11 @@
+.class public interface abstract annotation Landroidx/room/ExperimentalRoomApi;
+.super Ljava/lang/Object;
+.implements Ljava/lang/annotation/Annotation;
+.source "ExperimentalRoomApi.java"
+
+.annotation runtime Ljava/lang/annotation/Target;
+  value = {
+    .enum Ljava/lang/annotation/ElementType;->TYPE:Ljava/lang/annotation/ElementType;,
+    .enum Ljava/lang/annotation/ElementType;->METHOD:Ljava/lang/annotation/ElementType;
+  }
+.end annotation

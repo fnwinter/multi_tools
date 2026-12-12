@@ -1,0 +1,50 @@
+.class Lcom/google/gson/ReflectionAccessFilter$3;
+.super Ljava/lang/Object;
+.implements Lcom/google/gson/ReflectionAccessFilter;
+.source "ReflectionAccessFilter.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/google/gson/ReflectionAccessFilter;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.method constructor <init>()V
+  .registers 1
+  .line 175
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public check(Ljava/lang/Class;)Lcom/google/gson/ReflectionAccessFilter$FilterResult;
+  .annotation system Ldalvik/annotation/Signature;
+    value = {
+      "(",
+      "Ljava/lang/Class<",
+      "*>;)",
+      "Lcom/google/gson/ReflectionAccessFilter$FilterResult;"
+    }
+  .end annotation
+  .registers 2
+  .line 178
+    invoke-static { p1 }, Lcom/google/gson/internal/ReflectionAccessFilterHelper;->isAndroidType(Ljava/lang/Class;)Z
+    move-result p1
+    if-eqz p1, :L0
+  .line 179
+    sget-object p1, Lcom/google/gson/ReflectionAccessFilter$FilterResult;->BLOCK_ALL:Lcom/google/gson/ReflectionAccessFilter$FilterResult;
+    goto :L1
+  :L0
+  .line 180
+    sget-object p1, Lcom/google/gson/ReflectionAccessFilter$FilterResult;->INDECISIVE:Lcom/google/gson/ReflectionAccessFilter$FilterResult;
+  :L1
+    return-object p1
+.end method
+
+.method public toString()Ljava/lang/String;
+  .registers 2
+  .line 185
+    const-string v0, "ReflectionAccessFilter#BLOCK_ALL_ANDROID"
+    return-object v0
+.end method

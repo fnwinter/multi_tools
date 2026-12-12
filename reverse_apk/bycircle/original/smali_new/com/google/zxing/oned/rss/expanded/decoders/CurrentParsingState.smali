@@ -1,0 +1,112 @@
+.class final Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;
+.super Ljava/lang/Object;
+.source "CurrentParsingState.java"
+
+.annotation system Ldalvik/annotation/MemberClasses;
+  value = {
+    Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+  }
+.end annotation
+
+.field private encoding:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+
+.field private position:I
+
+.method constructor <init>()V
+  .registers 2
+  .line 43
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    const/4 v0, 0
+  .line 44
+    iput v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->position:I
+  .line 45
+    sget-object v0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;->NUMERIC:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    iput-object v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->encoding:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    return-void
+.end method
+
+.method getPosition()I
+  .registers 2
+  .line 49
+    iget v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->position:I
+    return v0
+.end method
+
+.method incrementPosition(I)V
+  .registers 3
+  .line 57
+    iget v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->position:I
+    add-int/2addr v0, p1
+    iput v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->position:I
+    return-void
+.end method
+
+.method isAlpha()Z
+  .registers 3
+  .line 61
+    iget-object v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->encoding:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    sget-object v1, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;->ALPHA:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    if-ne v0, v1, :L0
+    const/4 v0, 1
+    return v0
+  :L0
+    const/4 v0, 0
+    return v0
+.end method
+
+.method isIsoIec646()Z
+  .registers 3
+  .line 69
+    iget-object v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->encoding:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    sget-object v1, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;->ISO_IEC_646:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    if-ne v0, v1, :L0
+    const/4 v0, 1
+    return v0
+  :L0
+    const/4 v0, 0
+    return v0
+.end method
+
+.method isNumeric()Z
+  .registers 3
+  .line 65
+    iget-object v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->encoding:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    sget-object v1, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;->NUMERIC:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    if-ne v0, v1, :L0
+    const/4 v0, 1
+    return v0
+  :L0
+    const/4 v0, 0
+    return v0
+.end method
+
+.method setAlpha()V
+  .registers 2
+  .line 77
+    sget-object v0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;->ALPHA:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    iput-object v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->encoding:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    return-void
+.end method
+
+.method setIsoIec646()V
+  .registers 2
+  .line 81
+    sget-object v0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;->ISO_IEC_646:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    iput-object v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->encoding:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    return-void
+.end method
+
+.method setNumeric()V
+  .registers 2
+  .line 73
+    sget-object v0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;->NUMERIC:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    iput-object v0, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->encoding:Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState$State;
+    return-void
+.end method
+
+.method setPosition(I)V
+  .registers 2
+  .line 53
+    iput p1, p0, Lcom/google/zxing/oned/rss/expanded/decoders/CurrentParsingState;->position:I
+    return-void
+.end method

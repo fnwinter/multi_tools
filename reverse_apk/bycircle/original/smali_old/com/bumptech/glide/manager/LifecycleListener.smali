@@ -1,0 +1,12 @@
+.class public interface abstract Lcom/bumptech/glide/manager/LifecycleListener;
+.super Ljava/lang/Object;
+.source "LifecycleListener.java"
+
+.method public abstract onDestroy()V
+.end method
+
+.method public abstract onStart()V
+.end method
+
+.method public abstract onStop()V
+.end method

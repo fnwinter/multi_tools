@@ -1,0 +1,18 @@
+.class public final synthetic Lcom/google/android/material/search/SearchBarAnimationHelper$1$$ExternalSyntheticLambda0;
+.super Ljava/lang/Object;
+.implements Lcom/google/android/material/search/SearchBarAnimationHelper$OnLoadAnimationInvocation;
+.source "D8$$SyntheticClass"
+
+.method public synthetic constructor <init>()V
+  .registers 1
+  .line 0
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public final invoke(Lcom/google/android/material/search/SearchBar$OnLoadAnimationCallback;)V
+  .registers 2
+  .line 0
+    invoke-virtual { p1 }, Lcom/google/android/material/search/SearchBar$OnLoadAnimationCallback;->onAnimationEnd()V
+    return-void
+.end method

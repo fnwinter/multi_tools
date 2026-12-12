@@ -1,0 +1,22 @@
+.class public final synthetic Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate$$ExternalSyntheticLambda2;
+.super Ljava/lang/Object;
+.implements Landroid/widget/AutoCompleteTextView$OnDismissListener;
+.source "D8$$SyntheticClass"
+
+.field public final synthetic f$0:Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
+
+.method public synthetic constructor <init>(Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;)V
+  .registers 2
+  .line 0
+    invoke-direct { p0 }, Ljava/lang/Object;-><init>()V
+    iput-object p1, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate$$ExternalSyntheticLambda2;->f$0:Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
+    return-void
+.end method
+
+.method public final onDismiss()V
+  .registers 2
+  .line 0
+    iget-object v0, p0, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate$$ExternalSyntheticLambda2;->f$0:Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;
+    invoke-virtual { v0 }, Lcom/google/android/material/textfield/DropdownMenuEndIconDelegate;->lambda$setUpDropdownShowHideBehavior$5$com\u002dgoogle\u002dandroid\u002dmaterial\u002dtextfield\u002dDropdownMenuEndIconDelegate()V
+    return-void
+.end method

@@ -1,0 +1,46 @@
+.class Lcom/google/android/material/progressindicator/BaseProgressIndicator$3;
+.super Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;
+.source "BaseProgressIndicator.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/google/android/material/progressindicator/BaseProgressIndicator;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 0
+  name = null
+.end annotation
+
+.field final synthetic this$0:Lcom/google/android/material/progressindicator/BaseProgressIndicator;
+
+.method constructor <init>(Lcom/google/android/material/progressindicator/BaseProgressIndicator;)V
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      32784
+    }
+    names = {
+      null
+    }
+  .end annotation
+  .registers 2
+  .line 1009
+    iput-object p1, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator$3;->this$0:Lcom/google/android/material/progressindicator/BaseProgressIndicator;
+    invoke-direct { p0 }, Landroidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback;-><init>()V
+    return-void
+.end method
+
+.method public onAnimationEnd(Landroid/graphics/drawable/Drawable;)V
+  .registers 4
+  .line 1013
+    iget-object p1, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator$3;->this$0:Lcom/google/android/material/progressindicator/BaseProgressIndicator;
+    const/4 v0, 0
+    invoke-virtual { p1, v0 }, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->setIndeterminate(Z)V
+  .line 1014
+    iget-object p1, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator$3;->this$0:Lcom/google/android/material/progressindicator/BaseProgressIndicator;
+    invoke-static { p1 }, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->access$300(Lcom/google/android/material/progressindicator/BaseProgressIndicator;)I
+    move-result v0
+    iget-object v1, p0, Lcom/google/android/material/progressindicator/BaseProgressIndicator$3;->this$0:Lcom/google/android/material/progressindicator/BaseProgressIndicator;
+    invoke-static { v1 }, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->access$400(Lcom/google/android/material/progressindicator/BaseProgressIndicator;)Z
+    move-result v1
+    invoke-virtual { p1, v0, v1 }, Lcom/google/android/material/progressindicator/BaseProgressIndicator;->setProgressCompat(IZ)V
+    return-void
+.end method

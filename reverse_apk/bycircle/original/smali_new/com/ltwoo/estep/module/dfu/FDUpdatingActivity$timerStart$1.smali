@@ -1,0 +1,127 @@
+.class public final Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1;
+.super Ljava/util/TimerTask;
+.source "FDUpdatingActivity.kt"
+
+.annotation system Ldalvik/annotation/EnclosingMethod;
+  value = Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->timerStart()V
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 25
+  name = null
+.end annotation
+.annotation runtime Lkotlin/Metadata;
+  d1 = {
+    "\u0000\u0011\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000*\u0001\u0000\u0008\n\u0018\u00002\u00020\u0001J\u0008\u0010\u0002\u001a\u00020\u0003H\u0016\u00a8\u0006\u0004"
+  }
+  d2 = {
+    "com/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1",
+    "Ljava/util/TimerTask;",
+    "run",
+    "",
+    "app_ltwooGoogleRelease"
+  }
+  k = 1
+  mv = {
+    2,
+    3,
+    0
+  }
+  xi = 48
+.end annotation
+
+.field final synthetic this$0:Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;
+
+.method public static synthetic $r8$lambda$2HFRP2ED0z8INdO3g_yyB49Wb3M(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)V
+  .registers 1
+    invoke-static { p0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1;->run$lambda$0(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)V
+    return-void
+.end method
+
+.method constructor <init>(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)V
+  .registers 2
+    iput-object p1, p0, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1;->this$0:Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;
+  .line 412
+    invoke-direct { p0 }, Ljava/util/TimerTask;-><init>()V
+    return-void
+.end method
+
+.method private final static run$lambda$0(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)V
+  .registers 5
+  .line 422
+    invoke-static { p0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$getFilesResendNum$p(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)I
+    move-result v0
+    const/4 v1, 4
+    if-ge v0, v1, :L0
+  .line 423
+    move-object v0, p0
+    check-cast v0, Landroid/content/Context;
+    invoke-static { p0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$getFilesResendNum$p(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)I
+    move-result v1
+    new-instance v2, Ljava/lang/StringBuilder;
+    const-string/jumbo v3, "\u5c1d\u8bd5\u91cd\u53d1\uff1a"
+    invoke-direct { v2, v3 }, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual { v2, v1 }, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v1
+    const-string/jumbo v2, "\u6b21"
+    invoke-virtual { v1, v2 }, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v1
+    invoke-virtual { v1 }, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v1
+    invoke-static { v0, v1 }, Lcom/ltwoo/estep/utils/ExtensionsKt;->showToast(Landroid/content/Context;Ljava/lang/String;)V
+  .line 424
+    invoke-static { p0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$getOtaArray$p(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)Ljava/util/ArrayList;
+    move-result-object v0
+    invoke-static { p0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$getSendNum$p(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)I
+    move-result v1
+    invoke-virtual { v0, v1 }, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    move-result-object v0
+    const-string v1, "get(...)"
+    invoke-static { v0, v1 }, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+    check-cast v0, [B
+    invoke-static { p0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$getAddress$p(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)I
+    move-result v1
+    invoke-static { p0, v0, v1 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$sendByteInstruct(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;[BI)V
+  .line 425
+    invoke-virtual { p0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->timerStart()V
+    return-void
+  :L0
+  .line 427
+    invoke-virtual { p0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->timerCancel()V
+    return-void
+.end method
+
+.method public run()V
+  .registers 3
+  .line 414
+    iget-object v0, p0, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1;->this$0:Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;
+    invoke-static { v0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$getFilesResendNum$p(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)I
+    move-result v0
+    iget-object v1, p0, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1;->this$0:Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;
+    add-int/lit8 v0, v0, 1
+    invoke-static { v1, v0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$setFilesResendNum$p(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;I)V
+  .line 415
+    iget-object v0, p0, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1;->this$0:Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;
+    invoke-static { v0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$getFilesResendNum$p(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)I
+    move-result v0
+    const/4 v1, 3
+    if-le v0, v1, :L0
+  .line 416
+    iget-object v0, p0, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1;->this$0:Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;
+    const/4 v1, 0
+    invoke-static { v0, v1 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$setFilesResendNum$p(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;I)V
+  .line 417
+    iget-object v0, p0, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1;->this$0:Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;
+    invoke-virtual { v0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->timerCancel()V
+  .line 418
+    iget-object v0, p0, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1;->this$0:Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;
+    const-string v1, "0x23"
+    invoke-static { v0, v1 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->access$showErrorDialog(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;Ljava/lang/String;)V
+    return-void
+  :L0
+  .line 421
+    iget-object v0, p0, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1;->this$0:Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;
+    new-instance v1, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1$$ExternalSyntheticLambda0;
+    invoke-direct { v1, v0 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity$timerStart$1$$ExternalSyntheticLambda0;-><init>(Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;)V
+    invoke-virtual { v0, v1 }, Lcom/ltwoo/estep/module/dfu/FDUpdatingActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+    return-void
+.end method

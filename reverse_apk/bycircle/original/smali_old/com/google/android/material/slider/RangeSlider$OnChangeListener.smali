@@ -1,0 +1,43 @@
+.class public interface abstract Lcom/google/android/material/slider/RangeSlider$OnChangeListener;
+.super Ljava/lang/Object;
+.implements Lcom/google/android/material/slider/BaseOnChangeListener;
+.source "RangeSlider.java"
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+  value = Lcom/google/android/material/slider/RangeSlider;
+.end annotation
+.annotation system Ldalvik/annotation/InnerClass;
+  accessFlags = 1545
+  name = "OnChangeListener"
+.end annotation
+.annotation system Ldalvik/annotation/Signature;
+  value = {
+    "Ljava/lang/Object;",
+    "Lcom/google/android/material/slider/BaseOnChangeListener<",
+    "Lcom/google/android/material/slider/RangeSlider;",
+    ">;"
+  }
+.end annotation
+
+.method public abstract onValueChange(Lcom/google/android/material/slider/RangeSlider;FZ)V
+.end method
+
+.method public bridge synthetic onValueChange(Ljava/lang/Object;FZ)V
+  .annotation system Ldalvik/annotation/MethodParameters;
+    accessFlags = {
+      4096,
+      4096,
+      4096
+    }
+    names = {
+      null,
+      null,
+      null
+    }
+  .end annotation
+  .registers 4
+  .line 92
+    check-cast p1, Lcom/google/android/material/slider/RangeSlider;
+    invoke-interface { p0, p1, p2, p3 }, Lcom/google/android/material/slider/RangeSlider$OnChangeListener;->onValueChange(Lcom/google/android/material/slider/RangeSlider;FZ)V
+    return-void
+.end method
