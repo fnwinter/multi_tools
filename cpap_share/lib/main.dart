@@ -19,7 +19,7 @@ class CpapApp extends StatelessWidget {
   Widget build(BuildContext context) {
     const seed = Color(0xFF2B6CB0);
     return MaterialApp(
-      title: 'CPAP EzShare',
+      title: 'CPAP Mask',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: seed, useMaterial3: true),
       darkTheme: ThemeData(
