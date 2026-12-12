@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlparse
 
 
-def make_handler(root):
+def make_handler(root, strict=False):
     root = os.path.abspath(root)
 
     def resolve(sd_path):
@@ -29,6 +29,9 @@ def make_handler(root):
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
+            # --strict: 실제 카드처럼 브라우저가 아닌 요청(dart:io 등)에는 HTTP 400
+            if strict and "Mozilla" not in (self.headers.get("User-Agent") or ""):
+                return self.send_error(400)
             url = urlparse(self.path)
             q = parse_qs(url.query)
             if url.path == "/dir":
@@ -58,7 +61,8 @@ def make_handler(root):
             body = ("<html><body><h1>Directory Index of A:\\" + html.escape("\\".join(parts)) +
                     "</h1><pre>\n" + "\n".join(lines) + "\n</pre></body></html>").encode()
             self.send_response(200)
-            self.send_header("Content-Type", "text/html")
+            # 실제 EzShare 카드와 같은 (잘못된) 헤더: 세미콜론 뒤가 비어 있음
+            self.send_header("Content-Type", "text/html;")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -83,6 +87,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.join(here, "..", "Data"))
     ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--strict", action="store_true", help="브라우저가 아닌 요청에 HTTP 400 (실제 카드 흉내)")
     args = ap.parse_args()
     print(f"Serving {os.path.abspath(args.root)} as EzShare on http://0.0.0.0:{args.port}")
-    ThreadingHTTPServer(("0.0.0.0", args.port), make_handler(args.root)).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0", args.port), make_handler(args.root, args.strict)).serve_forever()

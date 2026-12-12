@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -41,17 +42,21 @@ class EzShareException implements Exception {
 /// EzShare 는 `dir?dir=A:\경로` 로 HTML 디렉터리 목록을,
 /// `download?file=경로` 로 파일을 제공한다.
 class EzShareClient {
-  EzShareClient({required String baseUrl, http.Client? client})
+  /// [transport] 를 주지 않으면 [client] (또는 기본 http.Client) 로 직접 요청한다.
+  /// 앱에서는 브라우저와 똑같이 요청하도록 숨은 WebView 전송 방식을 쓴다.
+  EzShareClient({required String baseUrl, http.Client? client, EzTransport? transport})
       : baseUrl = baseUrl.endsWith('/') ? baseUrl.substring(0, baseUrl.length - 1) : baseUrl,
-        _client = client ?? http.Client();
+        _transport = transport ?? HttpTransport(client ?? http.Client());
 
   final String baseUrl;
-  final http.Client _client;
+  final EzTransport _transport;
 
   static const listTimeout = Duration(seconds: 10);
 
   Uri dirUri(String path) {
-    final p = path.replaceAll('/', r'\');
+    final p = path.replaceAll('/', r'\').replaceAll(RegExp(r'^\\+|\\+$'), '');
+    // SD 카드 루트는 `dir?dir=A:` (EzShare 목록의 '..' 링크와 같은 형식)
+    if (p.isEmpty) return Uri.parse('$baseUrl/dir?dir=A:');
     // EzShare 가 스스로 만드는 링크와 같은 형식: dir?dir=A:%5CDATALOG%5C20260111
     return Uri.parse('$baseUrl/dir?dir=A:${Uri.encodeComponent('\\$p')}');
   }
@@ -63,21 +68,33 @@ class EzShareClient {
 
   /// [path] 디렉터리 목록. 예: `listDir('DATALOG')`
   Future<List<EzEntry>> listDir(String path) async {
-    final http.Response res;
+    final uri = dirUri(path);
+    final String html;
     try {
-      res = await _client.get(dirUri(path)).timeout(listTimeout);
-    } on TimeoutException {
-      throw EzShareException('EzShare 응답 시간 초과 ($baseUrl). WiFi 연결을 확인하세요.');
-    } on SocketException catch (e) {
-      throw EzShareException('EzShare 에 연결할 수 없습니다 ($baseUrl): ${e.message}');
-    } on http.ClientException catch (e) {
-      throw EzShareException('EzShare 에 연결할 수 없습니다 ($baseUrl): ${e.message}');
+      html = await _transport.getHtml(uri);
+    } on EzShareException {
+      rethrow;
+    } on Exception catch (e) {
+      throw EzShareException('목록 요청 실패 ($uri): $e');
     }
-    if (res.statusCode != 200) {
-      throw EzShareException('목록 요청 실패: HTTP ${res.statusCode}');
-    }
-    return parseListing(res.body, path, baseUrl);
+    return parseListing(html, path, baseUrl);
   }
+
+  /// [url] 과 같은 호스트에 있는, 그 파일이 들어 있는 폴더의 목록 페이지.
+  /// WebView 의 fetch 는 같은 출처(origin)에서만 응답을 읽을 수 있어서 먼저 이 페이지를 연다.
+  /// 예: `http://192.168.4.1/download?file=DATALOG%5C20260428%5CX.EDF`
+  ///   → `http://192.168.4.1/dir?dir=A:%5CDATALOG%5C20260428`
+  static Uri folderPageFor(Uri url) {
+    final file = url.queryParameters['file'] ?? '';
+    final parts = file.split(RegExp(r'[\\/]+')).where((s) => s.isNotEmpty).toList();
+    if (parts.isNotEmpty) parts.removeLast();
+    final dir = parts.isEmpty ? 'A:' : 'A:${Uri.encodeComponent('\\${parts.join('\\')}')}';
+    return Uri.parse('${url.origin}/dir?dir=$dir');
+  }
+
+  /// 파일·폴더 이름은 ASCII 이므로 UTF-8(잘못된 바이트 허용)로 충분하다.
+  /// (페이지는 gb2312 로 선언돼 있지만 이름 외의 텍스트는 쓰지 않는다.)
+  static String decodeBody(List<int> bytes) => utf8.decode(bytes, allowMalformed: true);
 
   /// EzShare HTML 디렉터리 목록 파싱.
   ///
@@ -138,16 +155,75 @@ class EzShareClient {
 
   /// 파일 다운로드. [onProgress] 는 (받은 바이트, 전체 바이트 또는 null).
   Future<Uint8List> download(Uri url, {void Function(int, int?)? onProgress}) async {
-    final req = http.Request('GET', url);
+    try {
+      return await _transport.getBytes(url, originPage: folderPageFor(url), onProgress: onProgress);
+    } on EzShareException {
+      rethrow;
+    } on Exception catch (e) {
+      throw EzShareException('다운로드 실패 ($url): $e');
+    }
+  }
+
+  void close() => _transport.close();
+}
+
+/// EzShare 에 요청을 보내는 방법.
+abstract class EzTransport {
+  /// HTML 페이지 내용 (목록).
+  Future<String> getHtml(Uri url);
+
+  /// 파일 내용. [originPage] 는 WebView 방식에서 먼저 열어 둘 같은 출처의 페이지.
+  Future<Uint8List> getBytes(Uri url, {Uri? originPage, void Function(int, int?)? onProgress});
+
+  void close() {}
+}
+
+/// dart:io HTTP 로 직접 요청 (테스트, mock 서버용).
+///
+/// 실제 EzShare 카드는 이 방식에 HTTP 400 을 돌려주는 경우가 있다
+/// (Dart 는 헤더 이름을 소문자로 보내고 User-Agent 가 브라우저와 다르다).
+class HttpTransport implements EzTransport {
+  HttpTransport(this._client);
+  final http.Client _client;
+
+  static const timeout = Duration(seconds: 10);
+
+  @override
+  Future<String> getHtml(Uri url) async {
+    final http.Response res;
+    try {
+      res = await _client.get(url).timeout(timeout);
+    } on TimeoutException {
+      throw EzShareException('EzShare 응답 시간 초과 ($url). WiFi 연결을 확인하세요.');
+    } on SocketException catch (e) {
+      throw EzShareException('EzShare 에 연결할 수 없습니다 ($url): ${e.message}');
+    } on http.ClientException catch (e) {
+      throw EzShareException('EzShare 에 연결할 수 없습니다 ($url): ${e.message}');
+    } on Exception catch (e) {
+      throw EzShareException('목록 요청 실패 ($url): $e');
+    }
+    if (res.statusCode != 200) {
+      throw EzShareException('목록 요청 실패: HTTP ${res.statusCode} ($url)');
+    }
+    // 주의: EzShare 는 `Content-Type: text/html;` (세미콜론 뒤가 비어 있음) 헤더를 보낸다.
+    // package:http 의 `res.body` 는 이 헤더를 해석하다 FormatException 을 던지므로
+    // 바이트를 직접 디코딩한다.
+    return EzShareClient.decodeBody(res.bodyBytes);
+  }
+
+  @override
+  Future<Uint8List> getBytes(Uri url, {Uri? originPage, void Function(int, int?)? onProgress}) async {
     final http.StreamedResponse res;
     try {
-      res = await _client.send(req).timeout(listTimeout);
+      res = await _client.send(http.Request('GET', url)).timeout(timeout);
     } on TimeoutException {
       throw EzShareException('다운로드 응답 시간 초과: $url');
     } on SocketException catch (e) {
       throw EzShareException('다운로드 실패: ${e.message}');
     } on http.ClientException catch (e) {
       throw EzShareException('다운로드 실패: ${e.message}');
+    } on Exception catch (e) {
+      throw EzShareException('다운로드 실패 ($url): $e');
     }
     if (res.statusCode != 200) {
       throw EzShareException('다운로드 실패: HTTP ${res.statusCode} ($url)');
@@ -162,6 +238,7 @@ class EzShareClient {
     return builder.takeBytes();
   }
 
+  @override
   void close() => _client.close();
 }
 

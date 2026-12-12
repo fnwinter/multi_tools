@@ -179,7 +179,7 @@ void main() {
       final c = EzShareClient(baseUrl: 'http://ezshare.card/');
       expect(c.dirUri(r'DATALOG\20260111').toString(),
           'http://ezshare.card/dir?dir=A:%5CDATALOG%5C20260111');
-      expect(c.dirUri('').toString(), 'http://ezshare.card/dir?dir=A:%5C');
+      expect(c.dirUri('').toString(), 'http://ezshare.card/dir?dir=A:');
       expect(c.downloadUri(r'STR.edf').toString(), 'http://ezshare.card/download?file=STR.edf');
     });
   });

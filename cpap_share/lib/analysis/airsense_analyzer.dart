@@ -205,6 +205,17 @@ class AirSenseAnalyzer {
       'minVent50': ['MinVent.50'],
       'spo2_50': ['SpO2.50'],
       'csr': ['CSR'],
+      'maskOn': ['MaskEvents'],
+      // 기기 설정 (그날 사용된 값)
+      'mode': ['Mode'],
+      'setPress': ['S.C.Press'],
+      'setMinPress': ['S.AS.MinPress', 'S.AFH.MinPress', 'S.A.MinPress'],
+      'setMaxPress': ['S.AS.MaxPress', 'S.AFH.MaxPress', 'S.A.MaxPress'],
+      'setStartPress': ['S.AS.StartPress', 'S.C.StartPress'],
+      'eprEnable': ['S.EPR.EPREnable', 'S.EPR.ClinEnable'],
+      'eprLevel': ['S.EPR.Level'],
+      'rampTime': ['S.RampTime'],
+      'humLevel': ['S.HumLevel'],
     };
     final found = <String, EdfSignal>{};
     for (final e in keys.entries) {
