@@ -44,11 +44,17 @@ class Store(context: Context) {
         prefs.edit { putString("log", lines.take(20).joinToString("\n")) }
     }
 
-    /** 연속 문자로 MMS 요금이 쌓이지 않도록 사람마다 1분에 한 번만 허용한다. */
-    fun tryAcquire(phone: String, now: Long = System.currentTimeMillis()): Boolean {
+    /**
+     * 연속 문자로 MMS 요금이 쌓이지 않도록 사람마다 1분에 한 번만 허용한다.
+     * 메시지가 온 시각으로 비교하므로, 이미 답장한 메시지가 나중에 다시 잡혀도 거절된다.
+     */
+    fun tryAcquire(phone: String, receivedAt: Long): Boolean {
         synchronized(LOCK) {
             val key = "last_$phone"
-            if (now - prefs.getLong(key, 0) in 0 until COOLDOWN_MS) return false
+            val now = System.currentTimeMillis()
+            val last = prefs.getLong(key, 0)
+            // last가 미래면 폰 시계가 바뀐 것이므로 무시한다.
+            if (last <= now && receivedAt < last + COOLDOWN_MS) return false
             prefs.edit { putLong(key, now) }
             return true
         }

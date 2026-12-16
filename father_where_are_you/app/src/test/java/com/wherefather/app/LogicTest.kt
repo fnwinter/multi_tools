@@ -27,6 +27,21 @@ class LogicTest {
         assertFalse(Matching.samePhone("", ""))
     }
 
+    @Test fun notificationTitleIsPhoneOnlyWhenItIsANumber() {
+        val title = Matching.stripInvisible("\u2068+82 10-1234-5678\u2069")
+        assertTrue(Matching.looksLikePhone(title))
+        assertTrue(Matching.samePhone("01012345678", title))
+        for (s in listOf("딸", "딸 01012345678", "1234", "")) assertFalse(s, Matching.looksLikePhone(s))
+    }
+
+    @Test fun ambiguousContactNameIsRejected() {
+        val me = listOf("02-123-4567", "+82 10-1234-5678")
+        assertTrue(Matching.allOwn(listOf(me), "01012345678"))
+        assertTrue(Matching.allOwn(listOf(me, me), "01012345678"))
+        assertFalse(Matching.allOwn(listOf(me, listOf("01099998888")), "01012345678"))
+        assertFalse(Matching.allOwn(emptyList(), "01012345678"))
+    }
+
     @Test fun mercatorMatchesReference() {
         // 서울시청, zoom 16 타일 좌표 (별도 공식 ln(tan+sec)로 계산한 값)
         assertEquals(55883.6, Mercator.x(126.9780, 16) / 256, 0.1)

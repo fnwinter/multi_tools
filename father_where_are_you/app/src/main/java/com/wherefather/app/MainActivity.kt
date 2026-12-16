@@ -6,6 +6,7 @@ import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.provider.Settings
@@ -56,7 +57,9 @@ class MainActivity : Activity() {
 
     private fun refresh() {
         val steps = listOf(
-            Step("문자 받기/보내기 권한", Perms.has(this, Perms.SMS)) { request(Perms.SMS) },
+            Step("문자·MMS 받기/읽기/보내기 권한", Perms.has(this, Perms.SMS)) { request(Perms.SMS) },
+            Step("연락처 권한 (채팅+ 보낸 사람 확인)", Perms.has(this, Perms.CONTACTS)) { request(Perms.CONTACTS) },
+            Step("알림 접근 (채팅+/RCS 감지)", Perms.notificationAccess(this)) { explainNotificationAccess() },
             Step("정확한 위치 권한", Perms.has(this, Perms.LOCATION)) { request(Perms.LOCATION) },
             Step("위치 ‘항상 허용’", Perms.has(this, Perms.BACKGROUND)) { explainBackground() },
             Step("알림 권한", Perms.has(this, Perms.NOTIFICATION)) { request(Perms.NOTIFICATION) },
@@ -91,9 +94,7 @@ class MainActivity : Activity() {
         ) {
             AlertDialog.Builder(this)
                 .setMessage("앱 정보 화면의 ‘권한’에서 직접 허용해 주세요.\n\n문자 권한이 막혀 있으면 앱 정보 오른쪽 위 ⋮ 메뉴에서 ‘제한된 설정 허용’을 먼저 눌러 주세요.")
-                .setPositiveButton("앱 정보 열기") { _, _ ->
-                    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri()))
-                }
+                .setPositiveButton("앱 정보 열기") { _, _ -> openAppInfo() }
                 .setNegativeButton("닫기", null)
                 .show()
         }
@@ -107,6 +108,35 @@ class MainActivity : Activity() {
             .setNegativeButton("취소", null)
             .show()
     }
+
+    private fun explainNotificationAccess() {
+        AlertDialog.Builder(this)
+            .setTitle("알림 접근 허용")
+            .setMessage("채팅+(RCS) 메시지는 메시지 앱의 알림으로만 확인할 수 있습니다. 기본 메시지 앱의 알림에서 호출 문구와 보낸 사람만 확인하며, 내용을 저장하거나 외부로 보내지 않습니다.\n\n다음 화면에서 ‘$title’을 켜 주세요. 켤 수 없으면 앱 정보 오른쪽 위 ⋮ 메뉴에서 ‘제한된 설정 허용’을 먼저 눌러 주세요.")
+            .setPositiveButton("계속") { _, _ -> openNotificationAccess() }
+            .setNeutralButton("앱 정보") { _, _ -> openAppInfo() }
+            .setNegativeButton("취소", null)
+            .show()
+    }
+
+    private fun openNotificationAccess() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            try {
+                startActivity(
+                    Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
+                        Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+                        Perms.listener(this).flattenToString(),
+                    )
+                )
+                return
+            } catch (_: ActivityNotFoundException) { // 앱별 화면이 없으면 전체 목록을 연다
+            }
+        }
+        startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+    }
+
+    private fun openAppInfo() =
+        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri()))
 
     @SuppressLint("BatteryLife")
     private fun requestBattery() =

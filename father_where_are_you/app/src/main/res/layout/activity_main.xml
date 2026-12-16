@@ -22,7 +22,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="등록한 사람이 호출 문구를 문자로 보내면 이 폰의 현재 위치를 지도 사진(MMS)으로 답장합니다." />
+            android:text="등록한 사람이 호출 문구를 문자(SMS·MMS·채팅+)로 보내면 이 폰의 현재 위치를 지도 사진(MMS)으로 답장합니다." />
 
         <TextView style="@style/Section" android:text="준비 상태" />
         <TextView
